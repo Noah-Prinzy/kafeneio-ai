@@ -57,6 +57,7 @@ Design and vibe-coding resources: sites from the four videos plus my bookmarks.
 - [Radix UI](https://www.radix-ui.com)
 - [Headless UI](https://headlessui.com)
 - [Mantine](https://mantine.dev)
+- [Frappe UI](https://ui.frappe.io)
 
 ## AI Design Prompts & Design Systems
 - [Design Prompts](https://designprompts.dev)
