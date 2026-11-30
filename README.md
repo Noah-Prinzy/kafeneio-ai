@@ -1,6 +1,6 @@
 # Kafeneio Ai
 
-**Dual-Engine Coffee Supply Chain Intelligence Platform — Locked for 30-Day Pilot**
+**Coffee supply chain intelligence for Ugandan exporters, cooperatives, washing stations and dry mills. Locked for a 30-day pilot.**
 
 > *"Kafeneio"* = coffee house (Greek: καφενείο) · *"Ai"* = artificial intelligence
 
@@ -8,53 +8,60 @@
 
 ## What This Is
 
-Kafeneio Ai is a B2B coffee supply chain intelligence platform built for Ugandan coffee exporters, cooperatives, washing stations, and dry mills — not just smallholder farmers. It uses a **Dual-Engine Architecture**:
+Kafeneio Ai is a B2B platform that turns first-mile coffee buying into segregated, plot-linked lots and a buyer-ready EUDR evidence pack. It is sold to exporters and cooperatives. Farmers pay nothing.
 
-- **70% Market Side (Revenue Engine):** EUDR compliance, digital intake, AI sample defect grading, dry-mill mass-balance lot segregation, plot-to-container traceability.
-- **30% Planting Side (Active Module):** Dedicated `/planting` AI Hub for agronomists and field agents — disease diagnosis, harvest readiness, multilingual agronomy copilot.
-- **Connecting Bridge:** Farmer price transparency board, verified buying-center directory, and "Sell Ready" harvest pings.
+- **Market side (about 70% of effort):** offline intake, clerk grading with an AI defect scan as a second opinion, segregated lot tracking with weight reconciliation, EUDR evidence packs.
+- **Planting side (about 30%):** an AI planting hub for agronomists and field agents, starting with leaf and berry diagnosis.
+- **Bridge:** a public indicative price board, collection centers, and "Sell Ready" pings.
+
+The EU's deforestation regulation applies to large and medium EU operators from December 30, 2026. The EU importer files the due diligence statement. Kafeneio Ai gives the Ugandan exporter the plot geolocation and chain of custody that importer needs.
 
 ## Project Status
 
 | Item | Status |
 |------|--------|
 | Name | **Kafeneio Ai** (locked) |
-| Status | **LOCKED FOR 30-DAY PILOT** |
+| Status | **LOCKED FOR 30-DAY PILOT**, docs v1.1 |
 | Date Locked | November 30, 2026 |
 | Founding Team | JohnPaul, Noah, Eden Kiseka, Saidi |
-| Problem | EUDR compliance, paper receipts, margin loss (15–30%), container rejection risk |
-| Architecture | Dual-Engine: Market-Side Core + Active Planting Hub + Farmer Directory Bridge |
-| Geographic Rollout | Uganda (2026/27 Buying Season) → East Africa → Pan-Africa → Global |
-| Development | Not started |
+| Rollout | Uganda first. Further phases open on metrics. |
+| Development | Scaffolded. See [docs/SUMMARY_REPORT.md](docs/SUMMARY_REPORT.md) for what is built and what is not. |
 
 ## Documentation
 
 | File | Purpose |
 |------|---------|
-| `docs/PRODUCT_PLAN.md` | Locked product strategy, problem statement, architecture decision, team roles |
-| `docs/FEATURES.md` | MVP feature set (30-day pilot scope) |
-| `docs/TECH_STACK.md` | Stack fit, adjustments, AI engine allocation, route map, full DB schema |
-| `docs/ROADMAP.md` | Execution roadmap, weekly milestones, KPIs, risk mitigation |
-| `docs/USER_FLOWS.md` | 5 persona user journeys |
-| `docs/NAME_CHECK.md` | Name availability research |
-| `docs/PROJECT_STRUCTURE.md` | Repo structure & next steps |
+| [docs/PRODUCT_PLAN.md](docs/PRODUCT_PLAN.md) | Strategy, problem, pricing hypotheses, metrics |
+| [docs/FEATURES.md](docs/FEATURES.md) | Feature set in P0/P1/P2 tiers |
+| [docs/TECH_STACK.md](docs/TECH_STACK.md) | Stack, security, schema v2, sync protocol |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Weekly plan, metrics, risks |
+| [docs/USER_FLOWS.md](docs/USER_FLOWS.md) | 7 user journeys |
+| [docs/LOOPHOLE_ANALYSIS.md](docs/LOOPHOLE_ANALYSIS.md) | The review behind v1.1 |
+| [docs/BRAND_IDENTITY.md](docs/BRAND_IDENTITY.md) | Logo, color, type, component tokens |
+| [docs/brand-assets/](docs/brand-assets/) | Logo SVGs, favicons, tokens |
+| [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) | Repo layout and ownership |
+| [docs/NAME_CHECK.md](docs/NAME_CHECK.md) | Name availability research |
+| [docs/SUMMARY_REPORT.md](docs/SUMMARY_REPORT.md) | Findings, fixes, brand decisions, build progress |
 
-## Quick Start (Pilot)
+## Quick Start
 
 ```
-# Frontend (Next.js on Vercel)
-cd apps/web
-npm install
-npm run dev
+# database and cache (needs Docker)
+docker compose up -d db redis
 
-# Backend (FastAPI on Railway/Render — NOT Cloudflare Workers for Python C-extensions)
+# API
 cd apps/api
-pip install -r requirements.txt
-uvicorn main:app --reload
+python -m venv .venv
+.venv/Scripts/activate            # Windows. On macOS/Linux: source .venv/bin/activate
+pip install -e ".[dev]"
+alembic upgrade head
+uvicorn app.main:app --reload     # http://localhost:8000/docs
 
-# Estimated 1-month pilot cost: $460/month (excludes team salaries)
+# web
+npm install
+npm run dev -w apps/web           # http://localhost:3000
 ```
 
----
+With no provider keys set, the API logs SMS to the console, uses a stub deforestation screener and returns placeholder AI results, so the whole flow can be exercised locally.
 
-**Locked for 30-day pilot. From first-mile intake to EUDR-verified export container.**
+The backend runs on Railway or Render in Docker, not on Cloudflare Workers, because Workers cannot load the Python geometry libraries.

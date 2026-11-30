@@ -1,69 +1,133 @@
 # Kafeneio Ai — Project Structure
 
+**Version 1.1.** Amended after the loophole review (T10 in [LOOPHOLE_ANALYSIS.md](LOOPHOLE_ANALYSIS.md)).
+
 ```
-Kafeneio-Ai/
-├── README.md                      # Project overview & quick start
-├── docs/                          # All documentation
-│   ├── PRODUCT_PLAN.md            # Locked product strategy & Dual-Engine architecture
-│   ├── FEATURES.md                # MVP feature specifications (30-day pilot)
-│   ├── TECH_STACK.md              # Stack fit, AI engine allocation, route map, full DB schema
-│   ├── ROADMAP.md                 # Execution roadmap, weekly milestones, KPIs, risk mitigation
-│   ├── USER_FLOWS.md              # 5 persona user journeys
-│   ├── NAME_CHECK.md              # Name availability research
-│   └── PROJECT_STRUCTURE.md       # This file
-├── apps/                          # Application code (to be built)
-│   ├── web/                       # Next.js frontend (PWA, on Vercel)
-│   │   ├── app/
-│   │   │   ├── dashboard/         # Exporter/Coop HQ Command Center
-│   │   │   ├── intake/            # Offline First-Mile Buying & AI Sample Grading
-│   │   │   ├── lots/              # Dry Mill Mass-Balance & EUDR Export
-│   │   │   ├── farmers/           # Farmer Registry & PostGIS Polygon Mapper
-│   │   │   ├── planting/          # Dedicated AI Planting Hub
-│   │   │   └── market-board/      # Price Board, Buying Centers & Sell-Ready Ping
-│   │   └── components/            # shadcn/ui components
-│   ├── api/                       # FastAPI backend (Python, on Railway/Render)
-│   │   ├── app/
-│   │   │   ├── routers/           # Route handlers for each module
-│   │   │   ├── models/            # SQLAlchemy models (matching locked schema)
-│   │   │   ├── services/          # AI, SMS, EUDR, sync services
-│   │   │   └── db/                # Database connection & migrations
-│   │   └── main.py
-│   └── mobile/                    # Future: React Native or Flutter (Phase 3+)
-├── infra/                         # Infrastructure as code (to be built)
-│   ├── database/                  # SQL migrations (PostgreSQL + PostGIS)
-│   └── deployment/                # Vercel + Railway/Render config
-└── data/                          # Coffee knowledge base (to be built)
-    ├── varieties/                 # Coffee variety data (SL14, SL28, Bugisu, Robusta)
-    ├── diseases/                  # Disease diagnosis rules (CLR, CBD, BCTB)
-    ├── processing/                # Processing method guides
-    └── prices/                    # Historical MAAIF price data
+kafeneio-ai/
+├── README.md
+├── package.json                   # npm workspaces root, shared scripts
+├── docker-compose.yml             # local PostGIS + Redis + API
+├── .env.example
+├── .github/
+│   ├── workflows/ci.yml           # lint, type-check, test for web and api
+│   └── CODEOWNERS                 # mirrors the team split
+├── docs/
+│   ├── PRODUCT_PLAN.md
+│   ├── FEATURES.md
+│   ├── TECH_STACK.md
+│   ├── ROADMAP.md
+│   ├── USER_FLOWS.md
+│   ├── LOOPHOLE_ANALYSIS.md       # review that produced v1.1 of the docs
+│   ├── SUMMARY_REPORT.md          # findings, fixes, brand decisions, build status
+│   ├── NAME_CHECK.md
+│   ├── BRAND_IDENTITY.md
+│   ├── PROJECT_STRUCTURE.md       # this file
+│   ├── design_base.md
+│   └── brand-assets/              # logo SVGs, favicons, color tokens, build script
+├── apps/
+│   ├── web/                       # Next.js PWA (Vercel)              owner: Noah
+│   │   ├── public/                # icons, manifest assets
+│   │   └── src/
+│   │       ├── app/
+│   │       │   ├── (app)/         # signed-in routes, role navigation
+│   │       │   │   ├── dashboard/
+│   │       │   │   ├── intake/
+│   │       │   │   ├── lots/
+│   │       │   │   ├── farmers/
+│   │       │   │   ├── planting/
+│   │       │   │   └── admin/
+│   │       │   ├── market-board/  # public
+│   │       │   ├── login/
+│   │       │   ├── sw.ts          # Serwist service worker
+│   │       │   └── globals.css    # brand tokens (Tailwind 4 @theme)
+│   │       ├── components/
+│   │       │   ├── ui/            # shadcn-style primitives on brand tokens
+│   │       │   └── ...            # feature components
+│   │       └── lib/
+│   │           ├── db.ts          # Dexie schema and outbox
+│   │           ├── sync.ts        # push, pull, retry
+│   │           ├── api.ts         # typed client
+│   │           ├── geo.ts         # GPS averaging, area, polygon checks
+│   │           └── i18n/          # UI strings per language
+│   └── api/                       # FastAPI (Railway/Render, Docker)  owner: Eden, Saidi
+│       ├── Dockerfile
+│       ├── pyproject.toml
+│       ├── alembic.ini
+│       ├── migrations/            # the only schema source
+│       ├── app/
+│       │   ├── main.py
+│       │   ├── config.py
+│       │   ├── db.py              # engine, session, tenant context
+│       │   ├── models.py          # SQLAlchemy models
+│       │   ├── schemas.py         # Pydantic request and response models
+│       │   ├── security.py        # OTP, JWT, roles, encryption
+│       │   ├── routers/           # auth, sync, farmers, intake, lots, planting, market, admin
+│       │   └── services/          # owner: Eden → geo, screening, lots, eudr_pack
+│       │                          # owner: Saidi → ai, sms, templates
+│       └── tests/
+└── data/                          # agronomy knowledge base and message templates
+    ├── templates/                 # SMS templates per language, with review status
+    ├── diseases/                  # CLR, CBD, BCTB reference notes
+    └── approved_products/         # per-partner approved chemical lists
 ```
 
-## Stack Notes (Locked)
+Changes from v1.0:
+- `infra/database` removed. Migrations live only in `apps/api/migrations`.
+- `apps/mobile` removed until a native app is a real plan.
+- API contract: FastAPI publishes OpenAPI and the web client's types are generated from it (`npm run gen:api`).
+- CI and CODEOWNERS added so three builders can work in parallel.
 
-- **Frontend:** Next.js 14+ on Vercel (App Router, Tailwind, shadcn/ui)
-- **Backend:** FastAPI on Railway or Render (Docker) — NOT Cloudflare Workers
-  - Reason: Cloudflare Workers cannot run Python C-extensions (Shapely, GeoPandas, PyProj) needed for EUDR polygon validation
-- **Database:** PostgreSQL + PostGIS (Managed)
-- **Offline:** Dexie.js (IndexedDB) + Background Sync Queue on `/intake` and `/planting`
-- **AI:** Gemini 2.5 Flash (vision), Gemini 2.5 Pro (multilingual reasoning), Claude Sonnet (legacy ledger ingestion)
-- **SMS/WhatsApp:** Africa's Talking
-- **Maps:** Mapbox / satellite tiles
-- **Storage:** Cloudflare R2
+## Ownership (CODEOWNERS)
+
+| Path | Owner |
+|------|-------|
+| `apps/web/` | Noah |
+| `apps/api/app/services/geo.py`, `screening.py`, `lots.py`, `eudr_pack.py`, `apps/api/migrations/` | Eden |
+| `apps/api/app/services/ai.py`, `sms.py`, `templates.py`, `data/` | Saidi |
+| `docs/` | JohnPaul plus one builder |
+
+## Stack Notes
+
+- **Frontend:** Next.js 16 on Vercel (App Router, Tailwind 4, shadcn/ui, Serwist)
+- **Backend:** FastAPI on Railway or Render (Docker). Not Cloudflare Workers, which cannot load Shapely and PyProj.
+- **Database:** PostgreSQL + PostGIS, managed, with point-in-time recovery and row-level security
+- **Offline:** Dexie.js with a sync outbox on `/farmers`, `/intake` and `/planting`
+- **AI:** Gemini vision and text models set by environment variable. Claude for ledger ingestion (P2).
+- **SMS:** Africa's Talking behind a provider interface
+- **Maps:** canvas trace for capture. MapLibre GL + PMTiles for review.
+- **Storage:** Cloudflare R2, private
+
+## Database
+
+The schema has the 11 locked tables (organizations, users, farmers, farm_plots, intake_receipts, coffee_lots, lot_lineage, planting_ai_sessions, collection_centers, sell_ready_pings, price_board) and 6 supporting tables added in v1.1 (consent_records, plot_deforestation_checks, eudr_evidence_packs, message_templates, sms_messages, audit_log).
+
+## Local development
+
+```
+# database and cache
+docker compose up -d db redis
+
+# API
+cd apps/api
+python -m venv .venv && .venv/Scripts/activate     # or source .venv/bin/activate
+pip install -e ".[dev]"
+alembic upgrade head
+uvicorn app.main:app --reload
+
+# web
+npm install
+npm run dev -w apps/web
+```
 
 ## Next Steps
 
-1. **Verify domain & trademark** — kafeneio.ai, kafeneio.co.ug, URSB trademark search
-2. **Initialize repo** — Create monorepo with `apps/web` and `apps/api`
-3. **Set up database** — PostgreSQL + PostGIS with the locked schema (8 tables: organizations, farmers, farm_plots, intake_receipts, coffee_lots, lot_lineage, planting_ai_sessions, collection_centers, sell_ready_pings, users, price_board)
-4. **Build MVP** — Start with Phase 1: Week 1 foundation → Week 4 live field deployment
-5. **Beta test** — 30-day pilot with 2–3 Ugandan partner organizations
-6. **Convert to paid** — Growth plan ($499/mo + $4/MT) upon first EUDR-verified container
+1. Day 1 non-code items in [ROADMAP.md](ROADMAP.md): sender ID, data-protection registration, partner agreements, translators
+2. Domain and trademark checks in [NAME_CHECK.md](NAME_CHECK.md)
+3. Provision managed PostGIS and deploy the API and web app
+4. Week 1 field release of the plot mapper
 
 ## Contact
 
 Project: Kafeneio Ai
 Founding Team: JohnPaul, Noah, Eden Kiseka, Saidi
-Focus: Dual-Engine Coffee Supply Chain Intelligence (Market Side + Planting Side)
-Geographic scope: Uganda → East Africa → Pan-Africa → Global
-Status: LOCKED FOR 30-DAY PILOT (November 30, 2026)
+Status: LOCKED FOR 30-DAY PILOT (November 30, 2026), docs v1.1

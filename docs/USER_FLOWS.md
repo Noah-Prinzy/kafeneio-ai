@@ -1,149 +1,127 @@
 # Kafeneio Ai — User Flows
 
-## Flow A: Exporter Compliance & Quality Manager — EUDR Export Compliance
+**Version 1.1.** Amended after the loophole review. References like (T1) point to [LOOPHOLE_ANALYSIS.md](LOOPHOLE_ANALYSIS.md).
 
-**User:** Export Compliance Manager at a mid-sized Ugandan exporter (500–10,000+ MT/year)  
-**Goal:** Generate a validated EUDR Due Diligence Statement for a 19.2-ton export container
+Example prices in this file are illustrative only.
 
-### Steps
+## Flow A: Exporter Compliance Manager — Evidence Pack for an EU Buyer
 
-1. **Open `/dashboard`** → View EUDR Readiness status across all supply sheds
-   - See which lots are compliant, which have deforestation risk flags
-   - View pest heatmaps and quality trends
+**User:** Compliance manager at a mid-sized Ugandan exporter
+**Goal:** Give the EU importer the geolocation file and evidence it needs to file its own Due Diligence Statement (P2)
 
-2. **Select a container** → 19.2 MT export lot bound for EU buyer
-
-3. **Audit lot purity** → Review mass-balance lineage:
-   - Farm Receipt → Collection Batch → Dry Mill Lot → Export Container
-   - Verify each plot's GPS/polygon boundary is mapped
-   - Confirm post-December 31, 2020 deforestation checks passed
-
-4. **Generate EUDR pack** → Click "1-Click EUDR Export"
-   - System exports validated `.geojson` + chain-of-custody audit files
-   - Files ready for EU TRACES DDS submission
-
-5. **Send to EU buyer** → Transmit compliance pack with shipment documents
-
-6. **Container clears EU customs** → No rejection, no margin loss
+1. **Open `/dashboard`** → mapping progress, lots by EUDR stream, plots needing review
+2. **Resolve reviews** → for each plot marked `needs_review`, look at the screening evidence and decide, with a note
+3. **Open the export lot in `/lots`** → check lineage:
+   - Farm Receipt → Collection Batch → Dry Mill Lot → Export Lot
+   - Every source is in the `eudr_segregated` stream. The system refused anything else at the time it was added. (C1)
+   - Input and output weights reconcile
+4. **Issue the evidence pack** → GeoJSON of plots, chain of custody, screening report, legality checklist, manifest with checksums
+5. **Share with the buyer** → send the read-only link, or download the files
+6. **Buyer uploads the GeoJSON** to the EU Information System and files the statement. That step, and customs clearance, belong to the buyer.
 
 ---
 
-## Flow B: Washing Station / Dry Mill Manager — Offline Intake & AI Grading
+## Flow B: Washing Station / Buying Clerk — Offline Intake
 
-**User:** Washing station manager in Bugisu/Mbale  
-**Goal:** Record farmer deliveries, grade coffee, issue SMS receipts, aggregate into batches
+**User:** Clerk at a washing station in Bugisu/Mbale
+**Goal:** Record deliveries, pay on a grade, give the farmer a receipt, with or without network (T1)
 
-### Steps
-
-1. **Open `/intake`** (offline-capable PWA on Android phone)
-
-2. **Farmer arrives with cherry** → Buying clerk:
-   - Selects or registers farmer (phone number + MAAIF CDD ID)
-   - Selects plot (GPS-mapped)
-   - Logs coffee form: Red Cherry / Kiboko / Parchment
-   - Records gross weight, net weight, moisture %
-
-3. **AI Sample Grading** → Clerk snaps photo of sample tray
-   - Gemini Vision estimates defect % (unripe, black, insect-damaged, foreign matter)
-   - AI assigns grade: `Specialty A`, `FAQ`, `Substandard`, or `Ungraded`
-   - Clerk can override if needed
-
-4. **Instant SMS Receipt** → Automated message to farmer:
-   - "Your 48kg cherry graded Specialty A. Weight confirmed. Payout: UGX 220,800."
-   - Sent in Luganda, Kiswahili, or English via Africa's Talking
-
-5. **Record saves offline** → Dexie.js IndexedDB stores record locally
-   - Auto-syncs to FastAPI when connectivity returns
-
-6. **Aggregate to batch** → End of day, clerk batches all intakes:
-   - Batch code generated (e.g., WS-2026-042)
-   - Total weight, average moisture, average defect % calculated
-
-7. **Dry mill transfer** → Batch moves to dry mill lot tracking (`/lots`)
+1. **Open `/intake`** on an Android phone. The unsynced count shows at the top.
+2. **Farmer arrives** → clerk:
+   - Finds the farmer by name or phone, or registers them (Flow C, step 8)
+   - Picks the plot. If the plot is unmapped or not `low_risk`, the screen says this delivery is conventional.
+   - Picks coffee form
+   - Enters gross weight, net weight (with reason if different), moisture %
+   - Sets the grade: Premium, FAQ, Substandard or Ungraded. **This grade sets the price.**
+   - Optionally photographs the sample tray
+3. **Receipt on screen, at once, offline** → weight, grade, amount, and a receipt code such as `MBL-7K2Q`. The farmer can copy the code down.
+4. **Record waits in the outbox** until the phone finds network.
+5. **On sync** the server:
+   - Sends the SMS receipt in the farmer's language, from a reviewed template:
+     "Kafeneio: 48.0 kg red cherry, grade FAQ. UGX 79,200. Receipt MBL-7K2Q."
+   - Runs the AI defect scan on the photo and stores it beside the clerk's grade. A large gap is flagged to the manager. The payout does not change.
+6. **End of day** → manager groups receipts into a collection batch in `/lots`. Segregated and conventional receipts go to separate batches. The system refuses to mix them into a segregated batch.
 
 ---
 
-## Flow C: Field Buying Agent & Coop Agronomist — Dual-Engine Power User
+## Flow C: Field Buying Agent & Agronomist
 
-**User:** Field agent visiting village collection centers and smallholder plots  
-**Goal:** Map EUDR polygons, grade intake, advise farmers on crop health
+**User:** Field agent visiting collection centers and farms
+**Goal:** Buy, map plots, advise on crop health
 
-### Steps
+Home screen has three actions: **Buy**, **Register farmer**, **Check a plant**. (C3)
 
-#### At the Buying Post (Market Side)
+### At the buying post
+1. **Buy** → as Flow B
+2. **Flag quality** → high moisture or defects: advise re-drying. The receipt records the deduction reason.
 
-1. **Open `/intake`** → Record farmer deliveries (as in Flow B)
-2. **Issue SMS receipts** → Farmers get instant weight/grade confirmations
-3. **Flag quality issues** → If defect % too high, agent advises farmer on re-drying
+### On farm visits
+3. **Check a plant** (P1) → photograph leaves, berries or twigs
+4. Online: an answer in seconds. Offline: the photo queues and the answer arrives after sync.
+5. The answer names the likely condition (Coffee Leaf Rust, Coffee Berry Disease, Black Coffee Twig Borer), a severity and a confidence. Low confidence says "show this to your agronomist". Chemical products appear only if they are on the partner's approved list. (T8)
+6. The session is logged against the plot for the organization.
 
-#### On Farm Visits (Planting Side — `/planting`)
-
-4. **Open `/planting` AI Hub** → Dedicated agronomy module
-
-5. **AI Plant & Cherry Doctor** → Agent snaps photo of:
-   - Coffee leaves with orange spots → Diagnoses Coffee Leaf Rust (CLR)
-   - Berries with dark lesions → Diagnoses Coffee Berry Disease (CBD)
-   - Twigs with boreholes → Diagnoses Black Coffee Twig Borer (BCTB)
-   - AI returns organic + chemical action steps in farmer's language
-
-6. **Plot Harvest Readiness** → Agent scans branch:
-   - AI estimates `% ripe red cherry`
-   - Predicts 2–6 week harvest window
-   - Data feeds cooperative supply forecast
-
-7. **Log Supply-Shed Alert** → Pest/disease detection automatically logged to cooperative map
-   - HQ dashboard shows outbreak heatmaps in real time
-
-8. **Mapper EUDR Polygons** (`/farmers`) → Agent walks farm perimeter:
-   - Records GPS polygon for plots ≥4 ha
-   - Single coordinate for plots <4 ha
-   - Offline-first, syncs when back online
+### Registering and mapping
+7. **Register farmer** → read the consent text aloud in the farmer's language and record the answer. No consent, no record. (R1)
+8. Enter name, phone if they have one, language, MAAIF registration number, land-use basis.
+9. **Capture the plot** → walk the boundary. The screen shows the trace, live GPS accuracy and area. No map tiles are needed. (T6)
+   - Polygon is the default for all plots and required at 4 ha and above
+   - A single point is allowed under 4 ha, with declared area
+   - Capture warns above 10 m accuracy and refuses above 20 m
+10. **Sync** → server validates the geometry, flags overlaps, and runs deforestation risk screening.
 
 ---
 
-## Flow D: Smallholder Coffee Farmer — Free Ecosystem Access
+## Flow D: Smallholder Farmer — Free Access
 
-**User:** Smallholder farmer with 0.5–3 ha, basic Android or feature phone  
-**Goal:** Get fair weights, check prices, know when buyer is coming, get crop advice
+**User:** Smallholder with 0.5–3 ha and a feature phone or basic Android
+**Goal:** A receipt for every sale, a fair idea of the price, crop help
 
-### Steps
+No login is needed in the pilot. (C3)
 
-1. **Sells cherry to buying agent** → Agent weighs and grades via Kafeneio Ai
+1. **Sells coffee** → sees the receipt on the agent's screen and can note the receipt code.
+2. **Gets an SMS receipt** when the agent's phone syncs, in English or Luganda (Lumasaba once reviewed).
+3. **Checks the price board** → a public web page with national indicative farmgate ranges, source and date. It shows no buyer names. (C5)
+4. **Asks the agent to raise a "Sell Ready" ping** (P1) → "about 100 kg kiboko". It goes only to the organization the farmer is registered with.
+5. **Gets crop advice** through the agent's Check a plant.
+6. **Can ask for a copy** of their own profile and plot data from their organization. (C4)
 
-2. **Receives instant SMS receipt** (in Luganda/Kiswahili/English):
-   - "48kg Red Cherry, Specialty A grade. UGX 220,800. Receipt #WS-2026-042-001."
-
-3. **Checks `/market-board`** → Daily indicative farmgate prices:
-   - Kiboko: UGX 4,200–4,500/kg
-   - FAQ: UGX 5,100–5,400/kg
-   - Arabica Parchment: UGX 8,900–9,300/kg
-
-4. **Finds verified collection center** → Nearest buying post, buying days, active prices
-
-5. **Sends "Sell Ready" Ping** → 1-tap or SMS notification to linked buying agent:
-   - "I have ~100kg cherry ready for pickup next Tuesday."
-
-6. **Uses AI Plant Doctor** (if smartphone) → Scans sick leaves:
-   - "Coffee Leaf Rust detected. Remove affected leaves. Apply copper fungicide."
+Sell Ready by SMS and WhatsApp advice come after the pilot. (T3)
 
 ---
 
 ## Flow E: Language Switcher
 
-**User:** Field agent more comfortable in Kiswahili  
-**Goal:** Use entire platform in preferred language
+**User:** Any staff user
+**Goal:** Use the app in their language
 
-### Steps
+1. **Tap the language selector** → English or Luganda in the pilot.
+2. UI strings switch. They come from a string catalogue, one file per language.
+3. SMS receipts follow the **farmer's** preferred language, from the template catalogue.
+4. A language is offered only after a native speaker has reviewed its strings. The Kiswahili samples in v1.0 of this file contained errors and were removed. Kiswahili ships with the Kenya and Tanzania phase. (P3)
 
-1. **Tap language selector** → Select "Kiswahili"
+---
 
-2. **All UI switches:**
-   - `/dashboard` → "Bodi ya Mkuu"
-   - `/intake` → "Wasoko"
-   - `/planting` → "Mazao"
-   - `/market-board` -> "Bodi ya Bei"
+## Flow F: Organization Admin — Setup (new, P6)
 
-3. **SMS receipts** → Sent in Kiswahili:
-   - "Umeuza 48kg ya mbuni, kiwete Specialty A. Malipo: UGX 220,800."
+**User:** Operations lead at a partner organization
+**Goal:** Get the team working on day one
 
-4. **AI agronomy responses** → In Kiswahili via Gemini 2.5 Pro
+1. **Sign in** with the phone number Kafeneio Ai enrolled.
+2. **Invite users** → phone, name, role.
+3. **Add collection centers** → name, district, location, buying days, accepted forms, scale verification date.
+4. **Post prices** per center and coffee form.
+5. **Import existing farmer lists** by CSV. (P8)
+6. **Watch device status** → which agents have unsynced records.
+
+---
+
+## Flow G: EU Importer — Receiving Evidence (new, P6)
+
+**User:** Compliance officer at an EU coffee importer
+**Goal:** Get plot geolocation and supporting evidence for a purchase
+
+1. **Opens the share link** from the exporter. No account needed. The link expires.
+2. **Sees** lot summary, plot count, weights, screening summary, and the manifest checksum.
+3. **Downloads** the GeoJSON and supporting files.
+4. **Uploads** the GeoJSON to the EU Information System as part of their own statement.
