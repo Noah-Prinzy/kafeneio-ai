@@ -1,10 +1,11 @@
 # Kafeneio Ai — Brand Identity
 
-**Version:** 2.0 (direction A, provisional)
+**Version:** 2.0
 **Date:** November 30, 2026
-**Status:** Awaiting the founder's choice among five directions in [brand-assets/options/](brand-assets/options/options.png). This document specifies direction A (Roast & Node) in full. If another direction is chosen, sections 2 to 4 are rebuilt for it with the same method. Assets are in [brand-assets/](brand-assets/).
+**Direction:** Attic Meander, chosen by the founder from five rendered directions. The other four were deleted.
+**Status:** Final for the pilot. Assets are in [brand-assets/](brand-assets/). Preview: [brand-assets/preview.png](brand-assets/preview.png).
 
-Version 1.0 was a draft with open choices and two contradictions (the wordmark was specified in Inter, which the same document banned, and the OKLCH values did not match their hex values). This version closes them. Every hex below is computed from its OKLCH value by [brand-assets/src/build_brand.py](brand-assets/src/build_brand.py), and every text pairing is contrast-checked in [brand-assets/tokens/contrast.md](brand-assets/tokens/contrast.md).
+Every hex below is computed from its OKLCH value by [brand-assets/src/build_brand.py](brand-assets/src/build_brand.py). Every text pairing is contrast-checked in [brand-assets/tokens/contrast.md](brand-assets/tokens/contrast.md).
 
 ---
 
@@ -12,26 +13,32 @@ Version 1.0 was a draft with open choices and two contradictions (the wordmark w
 
 ### Name
 **Kafeneio Ai**
-- *Kafeneio* = coffee house (Greek: καφενείο). *Ai* = artificial intelligence.
+- *Kafeneio* = coffee house (Greek: καφενείο, capitals ΚΑΦΕΝΕΙΟ). *Ai* = artificial intelligence.
 - Pronunciation: kaf-eh-NEH-oh eye
 - Written "Kafeneio Ai" with a space and a lowercase i. Never "KafeneioAI" or "Kafeneio AI".
 - Domain: not yet purchased. See [NAME_CHECK.md](NAME_CHECK.md).
+
+### The idea
+
+Attic black-figure pottery: black glaze on fired clay, bordered by a meander. The meander (Greek key) is one line that never breaks. A chain of custody is the same thing. The brand is Greek in its name, its letters and its line, and Ugandan in its material: terracotta is also the color of murram soil and of a ripe coffee cherry.
 
 ### Personality
 
 | Trait | How it shows |
 |-------|--------------|
-| **Trustworthy** | Dark roast chrome, plain language, numbers that line up |
-| **Rooted** | Colors taken from soil, roasted beans and coffee cherries. No safari clichés. |
-| **Intelligent** | AI is one amber node in the mark and one amber action per screen. No sparkles. |
+| **Trustworthy** | Black and clay, plain language, numbers that line up |
+| **Rooted** | A real Greek typeface from the Greek Font Society. Real Greek spelling in the logo. No imitation Greek letters. |
+| **Intelligent** | "Ai" is one clay tile. No sparkles, no glow. |
 | **B2B serious** | Built for a compliance manager's desk and a clerk's phone in sunlight |
 
 ### Anti-slop rules
-- No gradients of any kind, no gradient text, no glows, no grain, no glassmorphism, no cream backgrounds
+From [design_base.md](design_base.md), "Lessons from Reels".
+- No gradients, gradient text, glows, grain, glassmorphism or cream backgrounds
 - No purple or blue brand color
-- No sparkle icons, no pulsing dots, no emoji in headings
-- No pill or eyebrow above headlines, no cards inside cards, no three-icon-card rows
-- No 01/02/03 section numbers, no arrows on every button
+- No sparkle icons, pulsing dots, or emoji in headings
+- No pill or eyebrow above headlines, no cards inside cards, no three-icon-card rows, no colored-border cards
+- No 01/02/03 section numbers, no arrows on every button, no dots between words
+- No sections fading in on scroll
 - Copy: no em dashes, no buzzwords, no two-word slogans, no invented statistics
 - One accent color. One visual priority per screen. 4-pt spacing. 16 px or larger body text. Visible hover, focus and pressed states.
 
@@ -39,40 +46,43 @@ Version 1.0 was a draft with open choices and two contradictions (the wordmark w
 
 ## 2. Logo
 
-### 2.1 Symbol: bean and node
+### 2.1 Symbol: the meander bean
 
-A coffee bean whose centre crease is a trace line carrying a single node.
+A coffee bean whose crease is one unit of a Greek key.
 
 - The **bean** is the product.
-- The **crease** is the chain of custody running through it.
-- The **node** is one mapped plot on that chain. It is also the "Ai": the only amber element in the mark.
+- The **crease** is the meander: one unbroken line with right-angle turns. It stands for the chain of custody from plot to container.
 
-Geometrically it is a point on a line, which is exactly what the product stores: a plot on a lot's lineage. The crease and the ring around the node are cut out of the bean, not painted on, so the mark works on any background.
+The key is cut out of the bean, not painted on it, so the mark works on any background. The symbol is one color. It carries no accent.
 
-The bean is always neutral (dark on light, light on dark). The node is always amber.
+### 2.2 Wordmark: the signboard
 
-### 2.2 Wordmark
+The wordmark is a composition, not a line of type. It is built like the painted sign over a kafeneio door.
 
-| Part | Typeface | Weight | Color on light | Color on dark |
-|------|----------|--------|----------------|---------------|
-| **Kafeneio** | Besley | SemiBold 600 | `earth-900` `#26160E` | `slate-50` `#F9FAFC` |
-| **Ai** | Besley | Bold 700 | `amber-800` `#88470D` | `amber-500` `#EF9D32` |
+| Element | What it is |
+|---------|------------|
+| **ΚΑΦΕΝΕΙΟ** | The name in Greek capitals, small and widely tracked, on the top line |
+| **Key line** | A single rule that starts with a right-angle hook, runs the width of the sign, and turns down at the far end to meet the tile. It repeats the geometry of the bean's crease. |
+| **Kafeneio** | The Latin name, large, in GFS Didot |
+| **Ai tile** | "Ai" reversed out of a square terracotta tile standing on the baseline. The only color in the logo. |
 
-- Tracking: -0.012 em. Space between the words: 0.24 em.
-- "Ai" is one step heavier so the lighter color carries the same visual weight.
-- "Ai" on light backgrounds uses the deep amber because the bright amber fails text contrast on white (see section 3).
-- Besley is a Clarendon. Clarendons are the letters of trade marks, ledgers and stencilled coffee sacks, which is the register a supply-chain brand wants. It is rare in software.
-- The wordmark is outlined in the SVG files. No font is needed to display it.
+Typeface: **GFS Didot**, by the Greek Font Society, based on the Greek types the Didot family cut in Paris in 1805 for modern Greek printing. Greek and Latin come from the same design, so ΚΑΦΕΝΕΙΟ and Kafeneio belong together. All lettering is outlined in the SVG files.
+
+| Part | On light | On dark |
+|------|----------|---------|
+| Bean, lettering, key line | `glaze-900` `#1B1412` | `stone-100` `#F4F1EF` |
+| Ai tile | `terracotta-600` `#B9562C` | `terracotta-500` `#DD7F53` |
+| Ai lettering | `stone-50` `#FCFAF8` | `glaze-950` `#110C0A` |
 
 ### 2.3 Files
 
 | File | Use |
 |------|-----|
-| `logo/lockup-light.svg`, `lockup-dark.svg` | Primary horizontal lockup. Light = for light backgrounds. |
-| `logo/lockup-stacked-light.svg`, `lockup-stacked-dark.svg` | Square spaces, document covers |
-| `logo/symbol-light.svg`, `symbol-dark.svg` | Symbol alone |
-| `logo/symbol-mono.svg` | One color, inherits `currentColor`. Stamps, fax, embossing. |
-| `logo/wordmark-light.svg`, `wordmark-dark.svg` | Where the symbol is already present |
+| `logo/lockup-light.svg`, `lockup-dark.svg` | **Primary.** Bean plus signboard. Light = for light backgrounds. |
+| `logo/lockup-compact-light.svg`, `lockup-compact-dark.svg` | Small sizes. No Greek line. The key line runs under the name and hooks up to the tile. |
+| `logo/wordmark-light.svg`, `wordmark-dark.svg` | Signboard without the bean, where the bean is already present |
+| `logo/symbol-light.svg`, `symbol-dark.svg` | Bean alone |
+| `logo/symbol-mono.svg` | One color, inherits `currentColor`. Stamps, embossing, sack printing. |
 | `favicon/favicon.svg` | Modern browsers |
 | `favicon/favicon.ico` | 16, 32, 48 px in one file |
 | `favicon/favicon-16.png`, `-32.png`, `-48.png` | Explicit sizes |
@@ -80,107 +90,106 @@ The bean is always neutral (dark on light, light on dark). The node is always am
 | `favicon/icon-192.png`, `icon-512.png` | PWA manifest |
 | `favicon/icon-maskable-512.png` | PWA maskable icon, mark inside the 80% safe zone |
 
-At 16 and 32 px the favicon uses a heavier crease and a larger node (`favicon-small.svg`) so the mark survives the pixel grid.
+The app icon is a terracotta tile with a limewash-white bean. At 16 and 32 px the key is drawn heavier (`favicon-small.svg`) so the crease survives the pixel grid.
 
 ### 2.4 Lockup rules
 
-- **Proportions:** symbol height is 1.6 × the cap height of "K". The gap between symbol and wordmark is 0.5 × cap height. Both are built into the files. Do not rebuild the lockup by hand.
-- **Clear space:** 1 × cap height of "K" on all four sides.
-- **Minimum size:** horizontal lockup 120 px wide on screen, 25 mm in print. Symbol alone 16 px.
-- **Backgrounds:** light variant on white, `slate-50`, `slate-100`, `earth-100`. Dark variant on `earth-950`, `earth-900`, `slate-950`, `slate-900`. On photographs or any mid-tone, put the logo in a solid panel.
-- **Never:** stretch, rotate, outline, add a shadow, recolor the bean amber, recolor the node, put a tagline inside the lockup, or set the name in another typeface.
+- **Proportions** are built into the files. Do not rebuild the lockup by hand or reset the type.
+- **Clear space:** the height of the capital K on all four sides.
+- **Which lockup:**
+  - 220 px wide or more on screen (45 mm in print): primary lockup
+  - 120 to 220 px: compact lockup. The Greek line is too small to read below 220 px.
+  - Under 120 px: bean alone. Minimum 16 px.
+- **Backgrounds:** light variant on white, `stone-50`, `stone-100`. Dark variant on `glaze-950`, `glaze-900`. On photographs or any mid-tone, put the logo in a solid panel.
+- **Never:** stretch, rotate, outline, add a shadow, recolor the bean terracotta, recolor the tile, remove the key line, set the name as plain text in another typeface, or replace Greek letters with look-alike Latin ones.
 
 ---
 
 ## 3. Color
 
-Four sources: Ugandan coffee earth (soil and roasted bean), coffee cherry (green on the branch, red when ripe), roasted amber, and enterprise slate.
-
-**One accent: amber.** Earth and slate are neutrals. Leaf green, cherry red and ochre are status colors only. They mark the state of a plot, lot or receipt and never decorate.
+**One accent: terracotta.** Glaze and stone are neutrals. Leaf green, crimson and ochre are status colors only. They mark the state of a plot, lot or receipt and never decorate.
 
 ### 3.1 Palette
 
 | Token | OKLCH | Hex | Role |
 |-------|-------|-----|------|
-| `earth-950` | `oklch(17% 0.02 50)` | `#170D08` | App chrome, icon tile |
-| `earth-900` | `oklch(22% 0.03 50)` | `#26160E` | Wordmark ink |
-| `earth-800` | `oklch(29% 0.04 50)` | `#3B2519` | Secondary button |
-| `earth-700` | `oklch(37% 0.05 50)` | `#553827` | Secondary hover, secondary in dark mode |
-| `earth-600` | `oklch(46% 0.055 52)` | `#714F3B` | |
-| `earth-500` | `oklch(56% 0.05 55)` | `#8C6D58` | |
-| `earth-300` | `oklch(80% 0.03 60)` | `#CDBAAB` | |
-| `earth-200` | `oklch(89% 0.018 62)` | `#E4D8CF` | |
-| `earth-100` | `oklch(95% 0.01 65)` | `#F3EDE8` | Print backgrounds only |
-| `slate-950` | `oklch(17% 0.015 255)` | `#0B1016` | Text, dark background |
-| `slate-900` | `oklch(22% 0.02 255)` | `#141B24` | Dark card |
-| `slate-800` | `oklch(30% 0.025 255)` | `#252F3A` | Dark border, dark muted |
-| `slate-700` | `oklch(39% 0.025 255)` | `#3C4653` | |
-| `slate-600` | `oklch(48% 0.025 255)` | `#545F6C` | Muted text |
-| `slate-500` | `oklch(58% 0.022 255)` | `#727B88` | Input border |
-| `slate-400` | `oklch(71% 0.018 255)` | `#9AA2AD` | Muted text in dark mode |
-| `slate-300` | `oklch(84% 0.012 255)` | `#C5CBD2` | |
-| `slate-200` | `oklch(91% 0.008 255)` | `#DEE2E7` | Border |
-| `slate-100` | `oklch(96% 0.005 255)` | `#EFF2F5` | Muted surface |
-| `slate-50` | `oklch(98.5% 0.003 255)` | `#F9FAFC` | App background |
-| `amber-800` | `oklch(47% 0.11 55)` | `#88470D` | Amber text and links on light |
-| `amber-700` | `oklch(56% 0.13 58)` | `#AB5E0C` | Focus ring on light |
-| `amber-650` | `oklch(63% 0.145 60)` | `#C7700B` | Primary pressed |
-| `amber-600` | `oklch(68% 0.15 62)` | `#D88018` | **Primary action** |
-| `amber-500` | `oklch(76% 0.15 68)` | `#EF9D32` | Primary hover, primary in dark mode |
-| `amber-300` | `oklch(87% 0.09 75)` | `#F7CC91` | |
-| `amber-100` | `oklch(96% 0.033 78)` | `#FEF0DA` | Hover surface |
-| `leaf-800` | `oklch(36% 0.08 148)` | `#1A4824` | Success badge text |
-| `leaf-700` | `oklch(45% 0.11 148)` | `#1F652F` | Success |
-| `leaf-500` | `oklch(62% 0.14 148)` | `#3F9C53` | Success in dark mode |
-| `leaf-100` | `oklch(95% 0.04 148)` | `#DDF6E0` | Success badge surface |
-| `cherry-800` | `oklch(40% 0.13 25)` | `#7F2021` | Danger badge text |
-| `cherry-700` | `oklch(50% 0.17 25)` | `#B02A2D` | Destructive |
-| `cherry-500` | `oklch(64% 0.18 25)` | `#E55551` | Destructive in dark mode |
-| `cherry-100` | `oklch(95% 0.024 25)` | `#FEE9E6` | Danger badge surface |
-| `ochre-800` | `oklch(42% 0.08 85)` | `#61490C` | Caution badge text |
-| `ochre-500` | `oklch(80% 0.14 90)` | `#E1B942` | Caution |
+| `glaze-950` | `oklch(16% 0.01 45)` | `#110C0A` | Text, app chrome, dark background |
+| `glaze-900` | `oklch(20% 0.012 45)` | `#1B1412` | Logo ink, secondary button, dark card |
+| `glaze-800` | `oklch(27% 0.016 45)` | `#2D2420` | Dark border, dark muted surface |
+| `glaze-700` | `oklch(35% 0.02 45)` | `#443732` | Secondary hover |
+| `glaze-600` | `oklch(45% 0.022 48)` | `#60524B` | |
+| `glaze-500` | `oklch(56% 0.02 50)` | `#7F716A` | |
+| `stone-950` | `oklch(17% 0.006 60)` | `#110F0D` | |
+| `stone-900` | `oklch(22% 0.007 60)` | `#1D1A17` | |
+| `stone-800` | `oklch(30% 0.008 60)` | `#312D2A` | |
+| `stone-700` | `oklch(39% 0.008 60)` | `#484441` | |
+| `stone-600` | `oklch(48% 0.008 60)` | `#615D59` | Muted text |
+| `stone-500` | `oklch(58% 0.008 60)` | `#7E7976` | Input border |
+| `stone-400` | `oklch(71% 0.007 60)` | `#A5A09D` | Muted text in dark mode |
+| `stone-300` | `oklch(84% 0.006 60)` | `#CECAC7` | |
+| `stone-200` | `oklch(91% 0.005 60)` | `#E4E0DE` | Border |
+| `stone-100` | `oklch(96% 0.004 60)` | `#F4F1EF` | Muted surface, logo ink on dark |
+| `stone-50` | `oklch(98.5% 0.003 60)` | `#FCFAF8` | App background |
+| `terracotta-800` | `oklch(42% 0.11 40)` | `#7D3317` | Primary pressed |
+| `terracotta-700` | `oklch(50% 0.13 40)` | `#9E4421` | Primary hover, terracotta text and links, focus ring |
+| `terracotta-600` | `oklch(57% 0.14 42)` | `#B9562C` | **Primary action, Ai tile** |
+| `terracotta-550` | `oklch(63% 0.138 43)` | | Primary pressed in dark mode |
+| `terracotta-500` | `oklch(69% 0.13 45)` | `#DD7F53` | Primary in dark mode |
+| `terracotta-300` | `oklch(85% 0.07 48)` | `#F5C1A6` | Primary hover in dark mode |
+| `terracotta-100` | `oklch(95.5% 0.025 50)` | `#FFECE2` | Hover surface |
+| `leaf-800` | `oklch(36% 0.08 148)` | `#1A4824` | Good badge text |
+| `leaf-700` | `oklch(45% 0.11 148)` | `#1F652F` | Good |
+| `leaf-500` | `oklch(64% 0.14 148)` | `#46A359` | Good in dark mode |
+| `leaf-100` | `oklch(95% 0.04 148)` | `#DDF6E0` | Good badge surface |
+| `crimson-800` | `oklch(38% 0.14 12)` | `#7B0F2E` | Stop badge text |
+| `crimson-700` | `oklch(47% 0.18 12)` | `#A70F3F` | Destructive |
+| `crimson-500` | `oklch(66% 0.17 12)` | `#E65D76` | Destructive in dark mode |
+| `crimson-100` | `oklch(95% 0.024 12)` | `#FEE8EA` | Stop badge surface |
+| `ochre-800` | `oklch(42% 0.08 90)` | `#5E4B0C` | Caution badge text |
+| `ochre-500` | `oklch(80% 0.14 92)` | `#DEBA42` | Caution |
 | `ochre-100` | `oklch(96% 0.05 95)` | `#FCF2CD` | Caution badge surface |
 
-Where a hex needed slightly less chroma than first specified to fit sRGB, the OKLCH shown is the value actually used.
+The full generated table, including every hex, is [brand-assets/tokens/palette.md](brand-assets/tokens/palette.md). The background is a neutral near-white with chroma 0.003. It is not cream.
 
-### 3.2 Why amber buttons have dark labels
+### 3.2 Two decisions worth knowing
 
-White text on `amber-600` has a contrast ratio near 3:1, which fails for button labels. The primary button therefore uses `earth-950` text on amber (6.4:1). Amber as *text* on a light surface uses `amber-800` (6.8:1). Bright amber is never used for small text on white.
+- **Terracotta buttons carry white labels.** White on `terracotta-600` is 4.7:1. Hover and pressed go darker, not lighter, so the label stays readable.
+- **Error red is pulled away from terracotta.** Terracotta sits at hue 42. A normal error red sits near 25, close enough to confuse. Destructive and "stop" use a cool crimson at hue 12, and every status also has a text label and an icon, so nothing depends on telling the two apart by color.
 
 ### 3.3 Light and dark mapping
 
 | Semantic token | Light | Dark |
 |----------------|-------|------|
-| `background` | `slate-50` | `slate-950` |
-| `foreground` | `slate-950` | `slate-100` |
-| `card`, `popover` | `white` | `slate-900` |
-| `primary` | `amber-600` | `amber-500` |
-| `primary-foreground` | `earth-950` | `earth-950` |
-| `primary-hover` | `amber-500` | `amber-300` |
-| `primary-pressed` | `amber-650` | `amber-600` |
-| `secondary` | `earth-800` | `earth-700` |
-| `secondary-foreground` | `slate-50` | `slate-50` |
-| `secondary-hover` | `earth-700` | `earth-600` |
-| `muted` | `slate-100` | `slate-800` |
-| `muted-foreground` | `slate-600` | `slate-400` |
-| `accent` (hover surface) | `amber-100` | `earth-800` |
-| `accent-foreground` | `earth-900` | `slate-50` |
-| `brand-text` | `amber-800` | `amber-500` |
-| `destructive` | `cherry-700` | `cherry-500` |
+| `background` | `stone-50` | `glaze-950` |
+| `foreground` | `glaze-950` | `stone-100` |
+| `card`, `popover` | `white` | `glaze-900` |
+| `primary` | `terracotta-600` | `terracotta-500` |
+| `primary-foreground` | `white` | `glaze-950` |
+| `primary-hover` | `terracotta-700` | `terracotta-300` |
+| `primary-pressed` | `terracotta-800` | `terracotta-550` |
+| `secondary` | `glaze-900` | `stone-200` |
+| `secondary-foreground` | `stone-50` | `glaze-950` |
+| `secondary-hover` | `glaze-700` | `white` |
+| `muted` | `stone-100` | `glaze-800` |
+| `muted-foreground` | `stone-600` | `stone-400` |
+| `accent` (hover surface) | `terracotta-100` | `glaze-800` |
+| `accent-foreground` | `glaze-900` | `stone-50` |
+| `brand-text` | `terracotta-700` | `terracotta-500` |
+| `destructive` | `crimson-700` | `crimson-500` |
 | `success` | `leaf-700` | `leaf-500` |
 | `success-subtle` / `success-on-subtle` | `leaf-100` / `leaf-800` | `leaf-800` / `leaf-100` |
 | `warning-subtle` / `warning-on-subtle` | `ochre-100` / `ochre-800` | `ochre-800` / `ochre-100` |
-| `danger-subtle` / `danger-on-subtle` | `cherry-100` / `cherry-800` | `cherry-800` / `cherry-100` |
-| `border` | `slate-200` | `slate-800` |
-| `input` | `slate-500` | `slate-500` |
-| `ring` | `amber-700` | `amber-500` |
-| `chrome` (sidebar, top bar) | `earth-950` | `earth-950` |
+| `danger-subtle` / `danger-on-subtle` | `crimson-100` / `crimson-800` | `crimson-800` / `crimson-100` |
+| `border` | `stone-200` | `glaze-800` |
+| `input` | `stone-500` | `stone-500` |
+| `ring` | `terracotta-700` | `terracotta-500` |
+| `chrome` (sidebar, top bar) | `glaze-950` | `glaze-950` |
 
-All 20 checked pairings pass in both modes: body text 17:1 or better, muted text 6:1 or better, focus ring 4.6:1 or better, input border 4:1 or better.
+All 20 checked pairings pass in both modes: body text 17:1 or better, muted text 6:1 or better, button labels 4.7:1 or better, focus ring 6:1 or better, input border 4:1 or better.
 
-Field default: light mode. Phones are read in daylight, where a light background with dark text is more legible. Dark mode is offered for HQ.
+Field default is light mode. Phones are read in daylight. Dark mode is offered for HQ.
 
-### 3.4 Status colors and what they mean
+### 3.4 Status colors
 
 Status is never shown by color alone. Every badge has a text label.
 
@@ -188,64 +197,66 @@ Status is never shown by color alone. Every badge has a text label.
 |-------|-------|----------|
 | Good | leaf | Plot `low_risk`, lot `eudr_segregated`, synced, SMS delivered |
 | Caution | ochre | Plot `needs_review`, out-turn outside range, unsynced records |
-| Stop | cherry | Plot `high_risk`, mixing refused, sync failed |
-| Neutral | slate | `conventional`, `not_screened`, `ungraded` |
+| Stop | crimson | Plot `high_risk`, mixing refused, sync failed |
+| Neutral | stone | `conventional`, `not_screened`, `ungraded` |
 
 `conventional` is neutral, not red. Conventional coffee is ordinary coffee, not an error.
 
 ### 3.5 Usage per route
 
-| Route | Surface | The one amber action | Status colors show |
-|-------|---------|----------------------|--------------------|
+| Route | Surface | The one terracotta action | Status colors show |
+|-------|---------|---------------------------|--------------------|
 | `/dashboard` | `background`, white cards, `chrome` sidebar | "Review plots" when the queue is not empty | Mapping progress, lots by stream |
-| `/intake` | `background`, single column | "Save receipt" | Delivery stream (segregated or conventional), unsynced count |
+| `/intake` | `background`, single column | "Save receipt" | Delivery stream, unsynced count |
 | `/lots` | `background`, table on white | "Issue evidence pack" | Lot stream, reconciliation flags |
 | `/farmers` | `background`, list, capture screen | "Start walking" during capture, otherwise "Register farmer" | Plot risk status, GPS accuracy |
 | `/planting` | `background` | "Take photo" | Severity of diagnosis |
 | `/market-board` | `background`, price table in mono figures | "Raise Sell Ready" for signed-in users. None on the public page. | None |
 
+The meander may be used once per screen at most, as a thin rule under a page title. It is not a border for cards.
+
 ---
 
 ## 4. Typography
 
-No Inter, Roboto, Open Sans, Montserrat, Poppins, Lato or Playfair Display.
+No Inter, Roboto, Open Sans, Montserrat, Poppins, Lato, Playfair Display, Instrument Serif or Space Grotesk.
 
 | Role | Typeface | Weights | Source | License |
 |------|----------|---------|--------|---------|
+| **Logo wordmark** | GFS Didot | Regular | Google Fonts (Greek Font Society) | SIL OFL 1.1 |
+| **Headings and data display** | GFS Didot | Regular | Google Fonts | SIL OFL 1.1 |
 | **Body and UI** | Schibsted Grotesk | 400, 500, 600 | Google Fonts | SIL OFL 1.1 |
-| **Headings and data display** | Besley | 500, 600 | Google Fonts | SIL OFL 1.1 |
-| **Logo wordmark** | Besley | 600, 700 | Google Fonts | SIL OFL 1.1 |
 | **Monospace for tabular figures** | Azeret Mono | 400, 500 | Google Fonts | SIL OFL 1.1 |
 
-Three families load in the app. The wordmark is outlined and loads nothing.
+Three families load in the app. The logo is outlined and loads nothing.
 
 ### 4.1 Why these
 
-- **Schibsted Grotesk** was drawn for a Nordic news publisher: built for dense reading at small sizes, with open shapes that hold up on a cheap screen in sunlight. Rare in SaaS.
-- **Besley** for headings and large numbers ties every screen to the wordmark. Its lining figures are sturdy, so a KPI such as "19,200 kg" reads like a ledger entry.
-- **Azeret Mono** for price and weight columns. Its figures are wide and unambiguous: zero is distinct from O, and one from l.
+- **GFS Didot** is the brand's Greek voice. It has one weight, so heading hierarchy comes from size, which keeps pages calm. Its hairlines are thin, so it is never set below 20 px and never used for body text or form labels.
+- **Schibsted Grotesk** was drawn for a news publisher: dense reading at small sizes, open shapes that hold up on a cheap screen in sunlight. It does the work. Didot does the signing.
+- **Azeret Mono** for price and weight columns. Zero is distinct from O, one from l.
 
 ### 4.2 Verified coverage
 
-Checked by reading each font file's character map and feature table, not from specimen pages.
+Checked by reading each font file's character map and feature table.
 
-| Typeface | ŋ and Ŋ | Latin Extended-A | Tabular figures |
-|----------|---------|------------------|-----------------|
-| Schibsted Grotesk | Yes | 127 of 128 | `tnum` feature |
-| Besley | Yes | 128 of 128 | `tnum` feature |
-| Azeret Mono | Yes | 126 of 128 | Monospaced, and `tnum` |
+| Typeface | ŋ and Ŋ | Latin Extended-A | Greek | Tabular figures |
+|----------|---------|------------------|-------|-----------------|
+| GFS Didot | Yes | 127 of 128 | Full | `tnum` feature |
+| Schibsted Grotesk | Yes | 127 of 128 | No (not needed in UI) | `tnum` feature |
+| Azeret Mono | Yes | 126 of 128 | No | Monospaced, and `tnum` |
 
-Luganda ŋ and Ŋ and Kiswahili are fully covered. Candidates rejected by the same check: Atkinson Hyperlegible Next and Mono (no ŋ), Hanken Grotesk, Rethink Sans, Spline Sans Mono and Martian Mono (no tabular feature), Alegreya (old-style figures by default, wrong for data).
+Luganda ŋ and Ŋ and Kiswahili are covered in all three. Rejected by the same check: Atkinson Hyperlegible (no ŋ), Hanken Grotesk, Rethink Sans, Spline Sans Mono and Martian Mono (no tabular feature), Alegreya (old-style figures by default).
 
-Load the `latin` and `latin-ext` subsets. ŋ is in `latin-ext`.
+GFS Didot must be self-hosted with its full character set. Do not rely on a Greek-only subset.
 
 ### 4.3 Scale and rules
 
 | Style | Font | Size / line height | Weight |
 |-------|------|--------------------|--------|
-| Display (KPI number) | Besley | 36 / 40 | 600 |
-| H1 | Besley | 28 / 36 | 600 |
-| H2 | Besley | 22 / 28 | 600 |
+| Display (KPI number) | GFS Didot | 40 / 44 | 400 |
+| H1 | GFS Didot | 32 / 40 | 400 |
+| H2 | GFS Didot | 24 / 32 | 400 |
 | H3 | Schibsted Grotesk | 18 / 24 | 600 |
 | Body | Schibsted Grotesk | 16 / 24 | 400 |
 | Label, button | Schibsted Grotesk | 16 / 24 | 500 |
@@ -256,7 +267,8 @@ Load the `latin` and `latin-ext` subsets. ŋ is in `latin-ext`.
 - `font-variant-numeric: tabular-nums` on every price, weight, percentage and count. Right-align numeric columns.
 - Line length 45 to 75 characters for prose.
 - `text-wrap: balance` on headings, `pretty` on paragraphs.
-- Sentence case everywhere. No all-caps labels.
+- Sentence case. No all-caps labels in the UI. Capitals are reserved for ΚΑΦΕΝΕΙΟ in the logo.
+- No italic serif word dropped into a headline.
 - Units are written with a space: `48.0 kg`, `UGX 79,200`, `12.5 %`.
 
 ---
@@ -288,20 +300,20 @@ Tailwind 4 keeps tokens in CSS, so the "Tailwind config" is the `@theme` block i
   --color-chrome: var(--chrome);
 
   --font-sans: var(--font-schibsted);
-  --font-display: var(--font-besley);
+  --font-display: var(--font-didot);
   --font-mono: var(--font-azeret);
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
 }
 ```
 
-Utilities then read as `bg-primary text-primary-foreground`, `border-input`, `ring-ring`, `font-display`.
+Radii are small on purpose. The brand's line turns at right angles, so controls are nearly square, not pill-shaped.
 
 ### 5.2 Components
 
-One radius for controls (8 px), one for cards (12 px). Control height 48 px on touch screens, 40 px on desktop.
+Control height 48 px on touch screens, 40 px on desktop.
 
 | Component | Default | Hover | Focus-visible | Pressed | Disabled |
 |-----------|---------|-------|---------------|---------|----------|
@@ -318,13 +330,14 @@ One radius for controls (8 px), one for cards (12 px). Control height 48 px on t
 | **Badge, caution** | `warning-subtle` bg, `warning-on-subtle` text | | | | |
 | **Badge, stop** | `danger-subtle` bg, `danger-on-subtle` text | | | | |
 | **Badge, neutral** | `muted` bg, `muted-foreground` text | | | | |
-| **Card** | `card` bg, 1 px `border`, 12 px radius, no shadow | if clickable: `input` border | if clickable: ring | | |
+| **Card** | `card` bg, 1 px `border`, 6 px radius, no shadow | if clickable: `input` border | if clickable: ring | | |
 
 Rules:
 - One primary button per screen.
 - Cards have a border and no shadow. Never a card inside a card.
-- Badges are rectangles with 4 px radius and a text label, not pills with dots.
-- Icons: Lucide, 20 px, 1.75 stroke. No sparkle or magic-wand icons for AI features. AI results are labelled "AI estimate" in words.
+- Badges are small rectangles with a text label, not pills with dots.
+- Icons: Lucide, 20 px, 1.75 stroke, used only where they carry meaning. No sparkle or magic-wand icons for AI features. AI results are labelled "AI estimate" in words.
+- Motion: under 300 ms, ease-in-out, off when `prefers-reduced-motion` is set. The intake screen, used hundreds of times a day, does not animate.
 
 ### 5.3 Spacing
 
@@ -345,31 +358,30 @@ Rules:
 
 | Asset | License | Source |
 |-------|---------|--------|
+| GFS Didot | SIL Open Font License 1.1 | Greek Font Society, via Google Fonts |
 | Schibsted Grotesk | SIL Open Font License 1.1 | Google Fonts |
-| Besley | SIL Open Font License 1.1 | Google Fonts |
 | Azeret Mono | SIL Open Font License 1.1 | Google Fonts |
 | Lucide icons | ISC | lucide.dev |
-| Logo symbol and lockups | Original work for Kafeneio Ai | `brand-assets/src/build_brand.py` |
+| Symbol and lockups | Original work for Kafeneio Ai | `brand-assets/src/build_brand.py` |
 
-Each font's `OFL.txt` was confirmed present in the google/fonts repository. The OFL permits commercial use, embedding and outlining. The wordmark is an original arrangement of outlined Besley glyphs, which the license allows. A trademark search for the name and mark has not been done. See [NAME_CHECK.md](NAME_CHECK.md).
+Each font's `OFL.txt` was confirmed present in the google/fonts repository. The OFL permits commercial use, embedding and outlining.
 
-Resources used from [design_base.md](design_base.md): Google Fonts and Fontsource (type), Lucide (icons), shadcn/ui and Radix UI (component baseline), Realtime Colors and UI Colors (palette method). Gradient, glass, 3D and animated-background tools in that list were deliberately not used.
+Honest note on distinctiveness: the bean and the Greek key are both widely used motifs on their own. What is specific to Kafeneio Ai is the combination: the key cut as the bean's crease, and the signboard composition with the Greek name and the Ai tile. A trademark search for the name and the mark has not been done and should be before any print spend. See [NAME_CHECK.md](NAME_CHECK.md).
 
 ---
 
 ## 8. Anti-slop self-audit
 
-Checked against the built app shell and the asset files.
-
 - [x] No gradients, gradient text, glows or grain
 - [x] No purple or blue brand color
 - [x] No glassmorphism or backdrop blur
-- [x] Background is a neutral near-white (`slate-50`), not cream
+- [x] Background is a neutral near-white, not cream
 - [x] No badge or eyebrow above headlines
-- [x] No cards inside cards
+- [x] No cards inside cards, no colored-border cards
 - [x] No sparkle icons or pulsing dots
-- [x] One accent color (amber). Green, red and ochre appear only as status.
-- [x] 4-pt spacing
+- [x] One accent color (terracotta). Green, crimson and ochre appear only as status.
+- [x] Wordmark is a composition, not plain text on a line
+- [x] 4-pt spacing, one radius family
 - [x] Body text 16 px or larger
 - [x] Tabular figures on prices, weights and counts
 - [x] Visible hover, focus and pressed states on every control
@@ -383,4 +395,4 @@ python docs/brand-assets/src/build_brand.py <fonts_dir> docs/brand-assets
 npm i sharp && node docs/brand-assets/src/rasterize.mjs docs/brand-assets
 ```
 
-`<fonts_dir>` needs `besley/Besley[wght].ttf` from the google/fonts repository.
+`<fonts_dir>` needs `gfsdidot/GFSDidot-Regular.ttf` from the google/fonts repository.

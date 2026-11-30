@@ -4,15 +4,15 @@ Rules for using these files are in [../BRAND_IDENTITY.md](../BRAND_IDENTITY.md).
 
 ```
 logo/
-  lockup-light.svg            primary lockup for light backgrounds
+  lockup-light.svg            primary lockup (bean + signboard) for light backgrounds
   lockup-dark.svg             primary lockup for dark backgrounds
-  lockup-stacked-light.svg    stacked lockup, light backgrounds
-  lockup-stacked-dark.svg     stacked lockup, dark backgrounds
-  symbol-light.svg            symbol alone, light backgrounds
-  symbol-dark.svg             symbol alone, dark backgrounds
-  symbol-mono.svg             one color, uses currentColor
-  wordmark-light.svg          wordmark alone
+  lockup-compact-light.svg    small sizes, no Greek line
+  lockup-compact-dark.svg
+  wordmark-light.svg          signboard without the bean
   wordmark-dark.svg
+  symbol-light.svg            bean alone, light backgrounds
+  symbol-dark.svg             bean alone, dark backgrounds
+  symbol-mono.svg             one color, uses currentColor
 favicon/
   favicon.svg                 modern browsers
   favicon.ico                 16, 32 and 48 px
@@ -26,6 +26,7 @@ tokens/
   colors.json                 palette and semantic mapping
   palette.md                  OKLCH and hex table
   contrast.md                 WCAG contrast report
+preview.png                   all of the above on one sheet
 src/
   build_brand.py              generates tokens, logos and favicon SVGs
   outline.py                  converts text to SVG outlines

@@ -1,112 +1,100 @@
 {
   "palette": {
-    "earth-950": {
-      "hex": "#170D08",
-      "oklch": "oklch(17% 0.02 50)"
+    "glaze-950": {
+      "hex": "#110C0A",
+      "oklch": "oklch(16% 0.01 45)"
     },
-    "earth-900": {
-      "hex": "#26160E",
-      "oklch": "oklch(22% 0.03 50)"
+    "glaze-900": {
+      "hex": "#1B1412",
+      "oklch": "oklch(20% 0.012 45)"
     },
-    "earth-800": {
-      "hex": "#3B2519",
-      "oklch": "oklch(29% 0.04 50)"
+    "glaze-800": {
+      "hex": "#2D2420",
+      "oklch": "oklch(27% 0.016 45)"
     },
-    "earth-700": {
-      "hex": "#553827",
-      "oklch": "oklch(37% 0.05 50)"
+    "glaze-700": {
+      "hex": "#443732",
+      "oklch": "oklch(35% 0.02 45)"
     },
-    "earth-600": {
-      "hex": "#714F3B",
-      "oklch": "oklch(46% 0.055 52)"
+    "glaze-600": {
+      "hex": "#60524B",
+      "oklch": "oklch(45% 0.022 48)"
     },
-    "earth-500": {
-      "hex": "#8C6D58",
-      "oklch": "oklch(56% 0.05 55)"
+    "glaze-500": {
+      "hex": "#7F716A",
+      "oklch": "oklch(56% 0.02 50)"
     },
-    "earth-300": {
-      "hex": "#CDBAAB",
-      "oklch": "oklch(80% 0.03 60)"
+    "stone-950": {
+      "hex": "#110F0D",
+      "oklch": "oklch(17% 0.006 60)"
     },
-    "earth-200": {
-      "hex": "#E4D8CF",
-      "oklch": "oklch(89% 0.018 62)"
+    "stone-900": {
+      "hex": "#1D1A17",
+      "oklch": "oklch(22% 0.007 60)"
     },
-    "earth-100": {
-      "hex": "#F3EDE8",
-      "oklch": "oklch(95% 0.01 65)"
+    "stone-800": {
+      "hex": "#312D2A",
+      "oklch": "oklch(30% 0.008 60)"
     },
-    "slate-950": {
-      "hex": "#0B1016",
-      "oklch": "oklch(17% 0.015 255)"
+    "stone-700": {
+      "hex": "#484441",
+      "oklch": "oklch(39% 0.008 60)"
     },
-    "slate-900": {
-      "hex": "#141B24",
-      "oklch": "oklch(22% 0.02 255)"
+    "stone-600": {
+      "hex": "#615D59",
+      "oklch": "oklch(48% 0.008 60)"
     },
-    "slate-800": {
-      "hex": "#252F3A",
-      "oklch": "oklch(30% 0.025 255)"
+    "stone-500": {
+      "hex": "#7E7976",
+      "oklch": "oklch(58% 0.008 60)"
     },
-    "slate-700": {
-      "hex": "#3C4653",
-      "oklch": "oklch(39% 0.025 255)"
+    "stone-400": {
+      "hex": "#A5A09D",
+      "oklch": "oklch(71% 0.007 60)"
     },
-    "slate-600": {
-      "hex": "#545F6C",
-      "oklch": "oklch(48% 0.025 255)"
+    "stone-300": {
+      "hex": "#CECAC7",
+      "oklch": "oklch(84% 0.006 60)"
     },
-    "slate-500": {
-      "hex": "#727B88",
-      "oklch": "oklch(58% 0.022 255)"
+    "stone-200": {
+      "hex": "#E4E0DE",
+      "oklch": "oklch(91% 0.005 60)"
     },
-    "slate-400": {
-      "hex": "#9AA2AD",
-      "oklch": "oklch(71% 0.018 255)"
+    "stone-100": {
+      "hex": "#F4F1EF",
+      "oklch": "oklch(96% 0.004 60)"
     },
-    "slate-300": {
-      "hex": "#C5CBD2",
-      "oklch": "oklch(84% 0.012 255)"
+    "stone-50": {
+      "hex": "#FCFAF8",
+      "oklch": "oklch(98.5% 0.003 60)"
     },
-    "slate-200": {
-      "hex": "#DEE2E7",
-      "oklch": "oklch(91% 0.008 255)"
+    "terracotta-800": {
+      "hex": "#7D3317",
+      "oklch": "oklch(42% 0.11 40)"
     },
-    "slate-100": {
-      "hex": "#EFF2F5",
-      "oklch": "oklch(96% 0.005 255)"
+    "terracotta-700": {
+      "hex": "#9E4421",
+      "oklch": "oklch(50% 0.13 40)"
     },
-    "slate-50": {
-      "hex": "#F9FAFC",
-      "oklch": "oklch(98.5% 0.003 255)"
+    "terracotta-600": {
+      "hex": "#B9562C",
+      "oklch": "oklch(57% 0.14 42)"
     },
-    "amber-800": {
-      "hex": "#88470D",
-      "oklch": "oklch(47% 0.11 55)"
+    "terracotta-550": {
+      "hex": "#CC693F",
+      "oklch": "oklch(63% 0.138 43)"
     },
-    "amber-700": {
-      "hex": "#AB5E0C",
-      "oklch": "oklch(56% 0.13 58)"
+    "terracotta-500": {
+      "hex": "#DD7F53",
+      "oklch": "oklch(69% 0.13 45)"
     },
-    "amber-650": {
-      "hex": "#C7700B",
-      "oklch": "oklch(63% 0.145 60)"
+    "terracotta-300": {
+      "hex": "#F5C1A6",
+      "oklch": "oklch(85% 0.07 48)"
     },
-    "amber-600": {
-      "hex": "#D88018",
-      "oklch": "oklch(68% 0.15 62)"
-    },
-    "amber-500": {
-      "hex": "#EF9D32",
-      "oklch": "oklch(76% 0.15 68)"
-    },
-    "amber-300": {
-      "hex": "#F7CC91",
-      "oklch": "oklch(87% 0.09 75)"
-    },
-    "amber-100": {
-      "hex": "#FEF0DA",
-      "oklch": "oklch(96% 0.033 78)"
+    "terracotta-100": {
+      "hex": "#FFECE2",
+      "oklch": "oklch(95.5% 0.025 50)"
     },
     "leaf-800": {
       "hex": "#1A4824",
@@ -117,36 +105,36 @@
       "oklch": "oklch(45% 0.11 148)"
     },
     "leaf-500": {
-      "hex": "#3F9C53",
-      "oklch": "oklch(62% 0.14 148)"
+      "hex": "#46A359",
+      "oklch": "oklch(64% 0.14 148)"
     },
     "leaf-100": {
       "hex": "#DDF6E0",
       "oklch": "oklch(95% 0.04 148)"
     },
-    "cherry-800": {
-      "hex": "#7F2021",
-      "oklch": "oklch(40% 0.13 25)"
+    "crimson-800": {
+      "hex": "#7B0F2E",
+      "oklch": "oklch(38% 0.14 12)"
     },
-    "cherry-700": {
-      "hex": "#B02A2D",
-      "oklch": "oklch(50% 0.17 25)"
+    "crimson-700": {
+      "hex": "#A70F3F",
+      "oklch": "oklch(47% 0.18 12)"
     },
-    "cherry-500": {
-      "hex": "#E55551",
-      "oklch": "oklch(64% 0.18 25)"
+    "crimson-500": {
+      "hex": "#E65D76",
+      "oklch": "oklch(66% 0.17 12)"
     },
-    "cherry-100": {
-      "hex": "#FEE9E6",
-      "oklch": "oklch(95% 0.024 25)"
+    "crimson-100": {
+      "hex": "#FEE8EA",
+      "oklch": "oklch(95% 0.024 12)"
     },
     "ochre-800": {
-      "hex": "#61490C",
-      "oklch": "oklch(42% 0.08 85)"
+      "hex": "#5E4B0C",
+      "oklch": "oklch(42% 0.08 90)"
     },
     "ochre-500": {
-      "hex": "#E1B942",
-      "oklch": "oklch(80% 0.14 90)"
+      "hex": "#DEBA42",
+      "oklch": "oklch(80% 0.14 92)"
     },
     "ochre-100": {
       "hex": "#FCF2CD",
@@ -159,84 +147,84 @@
   },
   "semantic": {
     "background": {
-      "light": "slate-50",
-      "dark": "slate-950"
+      "light": "stone-50",
+      "dark": "glaze-950"
     },
     "foreground": {
-      "light": "slate-950",
-      "dark": "slate-100"
+      "light": "glaze-950",
+      "dark": "stone-100"
     },
     "card": {
       "light": "white",
-      "dark": "slate-900"
+      "dark": "glaze-900"
     },
     "card-foreground": {
-      "light": "slate-950",
-      "dark": "slate-100"
+      "light": "glaze-950",
+      "dark": "stone-100"
     },
     "popover": {
       "light": "white",
-      "dark": "slate-900"
+      "dark": "glaze-900"
     },
     "popover-foreground": {
-      "light": "slate-950",
-      "dark": "slate-100"
+      "light": "glaze-950",
+      "dark": "stone-100"
     },
     "primary": {
-      "light": "amber-600",
-      "dark": "amber-500"
+      "light": "terracotta-600",
+      "dark": "terracotta-500"
     },
     "primary-foreground": {
-      "light": "earth-950",
-      "dark": "earth-950"
+      "light": "white",
+      "dark": "glaze-950"
     },
     "primary-hover": {
-      "light": "amber-500",
-      "dark": "amber-300"
+      "light": "terracotta-700",
+      "dark": "terracotta-300"
     },
     "primary-pressed": {
-      "light": "amber-650",
-      "dark": "amber-600"
+      "light": "terracotta-800",
+      "dark": "terracotta-550"
     },
     "secondary": {
-      "light": "earth-800",
-      "dark": "earth-700"
+      "light": "glaze-900",
+      "dark": "stone-200"
     },
     "secondary-foreground": {
-      "light": "slate-50",
-      "dark": "slate-50"
+      "light": "stone-50",
+      "dark": "glaze-950"
     },
     "secondary-hover": {
-      "light": "earth-700",
-      "dark": "earth-600"
+      "light": "glaze-700",
+      "dark": "white"
     },
     "muted": {
-      "light": "slate-100",
-      "dark": "slate-800"
+      "light": "stone-100",
+      "dark": "glaze-800"
     },
     "muted-foreground": {
-      "light": "slate-600",
-      "dark": "slate-400"
+      "light": "stone-600",
+      "dark": "stone-400"
     },
     "accent": {
-      "light": "amber-100",
-      "dark": "earth-800"
+      "light": "terracotta-100",
+      "dark": "glaze-800"
     },
     "accent-foreground": {
-      "light": "earth-900",
-      "dark": "slate-50"
+      "light": "glaze-900",
+      "dark": "stone-50"
     },
     "brand-text": {
-      "light": "amber-800",
-      "dark": "amber-500"
+      "light": "terracotta-700",
+      "dark": "terracotta-500"
     },
     "destructive": {
-      "light": "cherry-700",
-      "dark": "cherry-500"
+      "light": "crimson-700",
+      "dark": "crimson-500"
     },
     "destructive-foreground": {
       "light": "white",
-      "dark": "earth-950"
+      "dark": "glaze-950"
     },
     "success": {
       "light": "leaf-700",
@@ -263,32 +251,32 @@
       "dark": "ochre-100"
     },
     "danger-subtle": {
-      "light": "cherry-100",
-      "dark": "cherry-800"
+      "light": "crimson-100",
+      "dark": "crimson-800"
     },
     "danger-on-subtle": {
-      "light": "cherry-800",
-      "dark": "cherry-100"
+      "light": "crimson-800",
+      "dark": "crimson-100"
     },
     "border": {
-      "light": "slate-200",
-      "dark": "slate-800"
+      "light": "stone-200",
+      "dark": "glaze-800"
     },
     "input": {
-      "light": "slate-500",
-      "dark": "slate-500"
+      "light": "stone-500",
+      "dark": "stone-500"
     },
     "ring": {
-      "light": "amber-700",
-      "dark": "amber-500"
+      "light": "terracotta-700",
+      "dark": "terracotta-500"
     },
     "chrome": {
-      "light": "earth-950",
-      "dark": "earth-950"
+      "light": "glaze-950",
+      "dark": "glaze-950"
     },
     "chrome-foreground": {
-      "light": "slate-100",
-      "dark": "slate-100"
+      "light": "stone-100",
+      "dark": "stone-100"
     }
   }
 }
