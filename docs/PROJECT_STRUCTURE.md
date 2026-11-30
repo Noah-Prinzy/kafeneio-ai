@@ -3,7 +3,7 @@
 **Version 1.1.** Amended after the loophole review (T10 in [LOOPHOLE_ANALYSIS.md](LOOPHOLE_ANALYSIS.md)).
 
 ```
-kafeneio-ai/
+mwanyi-ai/
 ├── README.md
 ├── package.json                   # root scripts that delegate to each app
 ├── docker-compose.yml             # local PostGIS + Redis + API

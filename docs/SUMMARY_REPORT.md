@@ -1,7 +1,7 @@
 # Mwanyi Ai — Summary Report
 
 **Date:** November 30, 2026
-**Branch:** `pilot/audit-brand-scaffold` (not pushed, not merged to `main`)
+**Branch:** `pilot/audit-brand-scaffold` (merged to `main` on November 30, 2026)
 **Covers:** the review of the locked plan, the fixes applied to the docs, the brand decisions, the rename from Kafeneio Ai, and what was built.
 
 ## 1. Where things stand
@@ -12,7 +12,7 @@
 | Loophole analysis | Done. 30 items in [LOOPHOLE_ANALYSIS.md](LOOPHOLE_ANALYSIS.md). |
 | Docs amended | Done. Plan, features, stack, roadmap, structure, user flows, README are at v1.1. |
 | Brand | Done. Chosen by the founder. Assets in [brand-assets/](brand-assets/). |
-| Rename to Mwanyi Ai | Done in docs, web and API. The local folder is renamed too. The GitHub repository is still named `kafeneio-ai`. |
+| Rename to Mwanyi Ai | Done in docs, web and API. The local folder and the GitHub repository (`mwanyi-ai`) are renamed too. |
 | App scaffold | Built and unit-tested. **Not yet run end to end**: no database or phone was available in the build environment. |
 
 ## 2. Loopholes found and fixes applied
@@ -126,4 +126,4 @@ Not done: domain purchase, trademark search, social handles.
 3. Run the web app against the API and walk the five flows on a real Android phone.
 4. Confirm the four external contracts with real keys.
 5. Deploy to an EU region and test a restore from backup.
-6. Rename the repository, buy the domain, and merge this branch.
+6. Buy the domain. (The repository rename and the merge to `main` are done.)

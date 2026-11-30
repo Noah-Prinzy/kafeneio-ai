@@ -37,7 +37,7 @@ One web search was run on November 30, 2026. It is not a trademark search.
 
 ## Still to rename outside the code
 
-- The GitHub repository is still called `kafeneio-ai`. The local folder was renamed to `mwanyi ai` on November 30, 2026.
+- The GitHub repository was renamed to `mwanyi-ai` and the local folder to `mwanyi ai` on November 30, 2026.
 
 ## Earlier name
 
