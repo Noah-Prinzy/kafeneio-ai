@@ -155,7 +155,7 @@ def test_audit_log_is_insert_and_select_only():
     assert "FOR SELECT" in audit["audit_select"] and "FOR INSERT" in audit["audit_insert"]
     assert "BEFORE UPDATE OR DELETE ON audit_log" in ALL_SQL
     grant = next(s for s in STATEMENTS if s.startswith("DO"))
-    assert "GRANT SELECT, INSERT ON audit_log TO kafeneio_app" in grant
+    assert "GRANT SELECT, INSERT ON audit_log TO mwanyi_app" in grant
 
 
 def test_pre_tenant_lookups_are_read_only_and_narrow():

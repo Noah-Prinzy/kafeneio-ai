@@ -60,7 +60,7 @@ export default function LoginPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-sm flex-1 flex-col gap-6 px-6 py-12">
-      <Image src="/lockup-light.svg" alt="Kafeneio Ai" width={300} height={87} priority className="h-auto w-64" />
+      <Image src="/lockup-light.svg" alt="Mwanyi Ai" width={323} height={75} priority className="h-auto w-64" />
       <form
         className="flex flex-col gap-4"
         onSubmit={(e) => { e.preventDefault(); void (step === "phone" ? requestCode() : step === "code" ? verify() : finish()); }}

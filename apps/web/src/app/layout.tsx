@@ -19,7 +19,7 @@ const azeret = Azeret_Mono({
   display: "swap",
 });
 
-// Headings and large figures. Self-hosted with its full Greek and Latin character set.
+// Headings and large figures. Self-hosted from the full font file.
 const didot = localFont({
   src: "../fonts/GFSDidot-Regular.ttf",
   variable: "--font-didot",
@@ -28,9 +28,9 @@ const didot = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Kafeneio Ai", template: "%s | Kafeneio Ai" },
+  title: { default: "Mwanyi Ai", template: "%s | Mwanyi Ai" },
   description: "Coffee intake, segregated lots and EUDR evidence packs for Ugandan exporters and cooperatives.",
-  applicationName: "Kafeneio Ai",
+  applicationName: "Mwanyi Ai",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },

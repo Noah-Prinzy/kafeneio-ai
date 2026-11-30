@@ -10,9 +10,9 @@ directory is the schema's source of truth and the doc is the copy.
 
 ROLES. Run migrations as the owner role (MIGRATION_DATABASE_URL). Run the API
 as a different role that is neither superuser nor BYPASSRLS (DATABASE_URL):
-superusers skip row-level security entirely. If a role named `kafeneio_app`
+superusers skip row-level security entirely. If a role named `mwanyi_app`
 exists when this migration runs, it is granted what the API needs. Create it
-first, for example:  CREATE ROLE kafeneio_app LOGIN PASSWORD '...';
+first, for example:  CREATE ROLE mwanyi_app LOGIN PASSWORD '...';
 
 RLS SETTINGS read by the policies (set per transaction by app/db.py):
   app.org_id            the signed-in user's organization
@@ -35,7 +35,7 @@ down_revision = None
 branch_labels = None
 depends_on = None
 
-APP_ROLE = "kafeneio_app"
+APP_ROLE = "mwanyi_app"
 SCHEMA_SQL = (Path(__file__).resolve().parents[1] / "sql" / "schema_v2.sql").read_text(encoding="utf-8")
 
 # Tables with a NOT NULL org_id: the standard policy.

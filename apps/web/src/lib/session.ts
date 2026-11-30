@@ -1,8 +1,8 @@
 import type { Role, Session } from "./types";
 
-const KEY = "kafeneio.session";
-const PIN_KEY = "kafeneio.pin";
-const LOCK_KEY = "kafeneio.unlockedAt";
+const KEY = "mwanyi.session";
+const PIN_KEY = "mwanyi.pin";
+const LOCK_KEY = "mwanyi.unlockedAt";
 const LOCK_AFTER_MS = 12 * 60 * 60 * 1000; // ask for the PIN again after 12 hours
 
 export function getSession(): Session | null {
@@ -19,13 +19,13 @@ export function getSession(): Session | null {
 export function setSession(s: Session): void {
   localStorage.setItem(KEY, JSON.stringify(s));
   localStorage.setItem(LOCK_KEY, String(Date.now()));
-  window.dispatchEvent(new Event("kafeneio:session"));
+  window.dispatchEvent(new Event("mwanyi:session"));
 }
 
 export function clearSession(): void {
   localStorage.removeItem(KEY);
   localStorage.removeItem(LOCK_KEY);
-  window.dispatchEvent(new Event("kafeneio:session"));
+  window.dispatchEvent(new Event("mwanyi:session"));
 }
 
 async function sha256(text: string): Promise<string> {

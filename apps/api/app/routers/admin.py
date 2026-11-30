@@ -185,7 +185,7 @@ def add_price(body: schemas.PriceIn, user: Admin, db: TenantDb) -> schemas.Price
     set, only that organization's admins may write to it."""
     platform_org = get_settings().platform_org_id
     if platform_org and str(user.org_id) != platform_org.strip().lower():
-        raise HTTPException(status.HTTP_403_FORBIDDEN, "Only Kafeneio Ai admins enter public prices.")
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Only Mwanyi Ai admins enter public prices.")
     if body.price_min_ugx_per_kg > body.price_max_ugx_per_kg:
         raise HTTPException(422, "The minimum price is above the maximum.")
     row = models.PriceBoard(

@@ -1,10 +1,10 @@
-# Kafeneio Ai — Tech Stack
+# Mwanyi Ai — Tech Stack
 
 **Version 1.1.** Amended after the loophole review. References like (T5) point to [LOOPHOLE_ANALYSIS.md](LOOPHOLE_ANALYSIS.md). The canonical schema is the migration in `apps/api/migrations/`. The SQL below is a copy for reading.
 
 ## Architecture Overview
 
-Monorepo (npm workspaces) with two apps:
+Monorepo with two apps (root `package.json` scripts delegate to each):
 - `apps/web` — Next.js frontend (PWA, deployed on Vercel)
 - `apps/api` — FastAPI backend (Python, Docker, deployed on Railway or Render)
 
@@ -17,7 +17,7 @@ Monorepo (npm workspaces) with two apps:
 | Layer | Technology | Notes |
 |-------|-----------|-------|
 | **Frontend** | Next.js 16 (App Router) + React 19 + Tailwind CSS 4 + shadcn/ui | "14+" in v1.0. Scaffolded on the current stable line. Tailwind 4 keeps design tokens in CSS (`@theme`), not `tailwind.config.ts`. |
-| **PWA** | Serwist (`@serwist/next`) | Service worker and precache. `next-pwa` is unmaintained. (T5) |
+| **PWA** | Hand-written service worker (`apps/web/public/sw.js`) | Caches the app shell and static files. Chosen during the build because the Next.js 16 scaffold builds with Turbopack and Serwist's Next plugin is webpack-based. Revisit Serwist when precache manifests are needed. `next-pwa` is unmaintained. (T5) |
 | **Offline storage** | Dexie.js (IndexedDB) | Local tables plus a **sync outbox**. Client-generated UUIDv7 IDs. |
 | **Sync** | Outbox flush on app open, `online` event, timer, and Background Sync where available | Background Sync alone is Chromium-only. (T5) |
 | **Plot capture** | Geolocation API, drawn on canvas | No tiles needed in the field. (T6) |

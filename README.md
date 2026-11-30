@@ -1,26 +1,26 @@
-# Kafeneio Ai
+# Mwanyi Ai
 
 **Coffee supply chain intelligence for Ugandan exporters, cooperatives, washing stations and dry mills. Locked for a 30-day pilot.**
 
-> *"Kafeneio"* = coffee house (Greek: καφενείο) · *"Ai"* = artificial intelligence
+> *"Mwanyi"* is from *emmwanyi*, the Luganda word for coffee. *"Ai"* is artificial intelligence. Formerly Kafeneio Ai.
 
 ---
 
 ## What This Is
 
-Kafeneio Ai is a B2B platform that turns first-mile coffee buying into segregated, plot-linked lots and a buyer-ready EUDR evidence pack. It is sold to exporters and cooperatives. Farmers pay nothing.
+Mwanyi Ai is a B2B platform that turns first-mile coffee buying into segregated, plot-linked lots and a buyer-ready EUDR evidence pack. It is sold to exporters and cooperatives. Farmers pay nothing.
 
 - **Market side (about 70% of effort):** offline intake, clerk grading with an AI defect scan as a second opinion, segregated lot tracking with weight reconciliation, EUDR evidence packs.
 - **Planting side (about 30%):** an AI planting hub for agronomists and field agents, starting with leaf and berry diagnosis.
 - **Bridge:** a public indicative price board, collection centers, and "Sell Ready" pings.
 
-The EU's deforestation regulation applies to large and medium EU operators from December 30, 2026. The EU importer files the due diligence statement. Kafeneio Ai gives the Ugandan exporter the plot geolocation and chain of custody that importer needs.
+The EU's deforestation regulation applies to large and medium EU operators from December 30, 2026. The EU importer files the due diligence statement. Mwanyi Ai gives the Ugandan exporter the plot geolocation and chain of custody that importer needs.
 
 ## Project Status
 
 | Item | Status |
 |------|--------|
-| Name | **Kafeneio Ai** (locked) |
+| Name | **Mwanyi Ai** (locked) |
 | Status | **LOCKED FOR 30-DAY PILOT**, docs v1.1 |
 | Date Locked | November 30, 2026 |
 | Founding Team | JohnPaul, Noah, Eden Kiseka, Saidi |
@@ -58,8 +58,8 @@ alembic upgrade head
 uvicorn app.main:app --reload     # http://localhost:8000/docs
 
 # web
-npm install
-npm run dev -w apps/web           # http://localhost:3000
+cd apps/web && npm install
+npm run dev                                  # http://localhost:3000
 ```
 
 With no provider keys set, the API logs SMS to the console, uses a stub deforestation screener and returns placeholder AI results, so the whole flow can be exercised locally.

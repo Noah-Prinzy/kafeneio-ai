@@ -94,7 +94,7 @@ describe("receipt", () => {
   it("makes a short code with no look-alike characters", () => {
     const code = receiptCode("Mbale Union");
     expect(code).toMatch(/^MBA-[34679ACDEFGHJKMNPQRTUVWXY]{4}$/);
-    expect(receiptCode("")).toMatch(/^KAF-/);
+    expect(receiptCode("")).toMatch(/^MWA-/);
   });
   it("computes the total", () => {
     expect(totalUgx(48, 1650)).toBe(79_200);

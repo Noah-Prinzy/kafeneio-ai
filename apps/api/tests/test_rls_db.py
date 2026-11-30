@@ -15,7 +15,7 @@ import uuid
 import pytest
 
 pytestmark = pytest.mark.db
-ROLE = "kafeneio_rls_test"
+ROLE = "mwanyi_rls_test"
 
 
 @pytest.fixture

@@ -1,11 +1,11 @@
-# Kafeneio Ai — Project Structure
+# Mwanyi Ai — Project Structure
 
 **Version 1.1.** Amended after the loophole review (T10 in [LOOPHOLE_ANALYSIS.md](LOOPHOLE_ANALYSIS.md)).
 
 ```
 kafeneio-ai/
 ├── README.md
-├── package.json                   # npm workspaces root, shared scripts
+├── package.json                   # root scripts that delegate to each app
 ├── docker-compose.yml             # local PostGIS + Redis + API
 ├── .env.example
 ├── .github/
@@ -26,7 +26,7 @@ kafeneio-ai/
 │   └── brand-assets/              # logo SVGs, favicons, color tokens, build script
 ├── apps/
 │   ├── web/                       # Next.js PWA (Vercel)              owner: Noah
-│   │   ├── public/                # icons, manifest assets
+│   │   ├── public/                # icons, logos, sw.js (service worker)
 │   │   └── src/
 │   │       ├── app/
 │   │       │   ├── (app)/         # signed-in routes, role navigation
@@ -38,7 +38,6 @@ kafeneio-ai/
 │   │       │   │   └── admin/
 │   │       │   ├── market-board/  # public
 │   │       │   ├── login/
-│   │       │   ├── sw.ts          # Serwist service worker
 │   │       │   └── globals.css    # brand tokens (Tailwind 4 @theme)
 │   │       ├── components/
 │   │       │   ├── ui/            # shadcn-style primitives on brand tokens
@@ -74,7 +73,7 @@ kafeneio-ai/
 Changes from v1.0:
 - `infra/database` removed. Migrations live only in `apps/api/migrations`.
 - `apps/mobile` removed until a native app is a real plan.
-- API contract: FastAPI publishes OpenAPI and the web client's types are generated from it (`npm run gen:api`).
+- API contract: FastAPI publishes OpenAPI. Generating the web client's types from it (`gen:api`) is not built yet; the web app maps the wire format by hand in `src/lib/sync.ts`.
 - CI and CODEOWNERS added so three builders can work in parallel.
 
 ## Ownership (CODEOWNERS)
@@ -88,7 +87,7 @@ Changes from v1.0:
 
 ## Stack Notes
 
-- **Frontend:** Next.js 16 on Vercel (App Router, Tailwind 4, shadcn/ui, Serwist)
+- **Frontend:** Next.js 16 on Vercel (App Router, Tailwind 4, shadcn-style components, hand-written service worker)
 - **Backend:** FastAPI on Railway or Render (Docker). Not Cloudflare Workers, which cannot load Shapely and PyProj.
 - **Database:** PostgreSQL + PostGIS, managed, with point-in-time recovery and row-level security
 - **Offline:** Dexie.js with a sync outbox on `/farmers`, `/intake` and `/planting`
@@ -115,8 +114,8 @@ alembic upgrade head
 uvicorn app.main:app --reload
 
 # web
-npm install
-npm run dev -w apps/web
+cd apps/web && npm install
+npm run dev                       
 ```
 
 ## Next Steps
@@ -128,6 +127,6 @@ npm run dev -w apps/web
 
 ## Contact
 
-Project: Kafeneio Ai
+Project: Mwanyi Ai
 Founding Team: JohnPaul, Noah, Eden Kiseka, Saidi
 Status: LOCKED FOR 30-DAY PILOT (November 30, 2026), docs v1.1

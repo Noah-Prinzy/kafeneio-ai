@@ -162,7 +162,7 @@ function LotDetail({ lotId, canExport, onBack }: { lotId: string; canExport: boo
 
   async function download(pack: Pack) {
     // fetched with the session token, then handed to the browser as a file
-    const token = JSON.parse(localStorage.getItem("kafeneio.session") ?? "{}").token as string | undefined;
+    const token = JSON.parse(localStorage.getItem("mwanyi.session") ?? "{}").token as string | undefined;
     const res = await fetch(`${API_URL}/v1/lots/packs/${pack.id}/download`, { headers: { Authorization: `Bearer ${token}` } });
     if (!res.ok) { setRefused("The pack could not be downloaded."); return; }
     const url = URL.createObjectURL(await res.blob());

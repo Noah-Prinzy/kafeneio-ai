@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Kafeneio Ai",
-    short_name: "Kafeneio",
+    name: "Mwanyi Ai",
+    short_name: "Mwanyi",
     description: "Coffee intake, segregated lots and EUDR evidence packs.",
     start_url: "/",
     scope: "/",

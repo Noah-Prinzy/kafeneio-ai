@@ -254,7 +254,7 @@ def org_prefix(org_name: str) -> str:
     """Three letters from the organization name: 'Mbale Coffee' -> 'MBL'."""
     letters = [c for c in org_name.upper() if "A" <= c <= "Z"]
     if not letters:
-        return "KAF"
+        return "MWA"
     picked = [letters[0]] + [c for c in letters[1:] if c not in _VOWELS]
     picked += [c for c in letters[1:] if c in _VOWELS]
     return ("".join(picked) + "XX")[:3]

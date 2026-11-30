@@ -1,4 +1,4 @@
-# Kafeneio Ai: Loophole and Gap Analysis
+# Mwanyi Ai: Loophole and Gap Analysis
 
 **Date:** November 30, 2026
 **Scope:** every file in the repository as of commit `36a8d46`, checked against current public sources where a claim is load-bearing.
@@ -112,7 +112,7 @@ Prices stay as hypotheses to validate with the three pilot partners before any i
 
 **Issue.** MAAIF has been registering coffee farmers and mapping plots nationally since October 2024, with a target of 2.8 million farmers. The plan treats MAAIF only as a source of an ID number and a price feed.
 
-**Why it matters.** If a farmer is already mapped by MAAIF, re-walking the plot wastes the scarcest pilot resource. If national registration becomes a condition of export, a tool that cannot exchange data with it is a dead end. It is also a positioning risk: a free national system weakens the case for paying, unless Kafeneio Ai does what the registry does not (intake, lots, segregation, evidence packs).
+**Why it matters.** If a farmer is already mapped by MAAIF, re-walking the plot wastes the scarcest pilot resource. If national registration becomes a condition of export, a tool that cannot exchange data with it is a dead end. It is also a positioning risk: a free national system weakens the case for paying, unless Mwanyi Ai does what the registry does not (intake, lots, segregation, evidence packs).
 
 **Fix.** Store the MAAIF registration number as a first-class field. Add CSV import for existing farmer and plot lists (from MAAIF exports, certification files or partner spreadsheets). JohnPaul opens a conversation with MAAIF during the pilot about data exchange. Position the product as the commercial layer above the registry.
 
@@ -325,7 +325,7 @@ Prices stay as hypotheses to validate with the three pilot partners before any i
 
 | Law or body | Gap | Fix |
 |-------------|-----|-----|
-| Data Protection and Privacy Act, 2019 and its 2021 Regulations | No consent record, no registration with the Personal Data Protection Office, no cross-border transfer basis, though data goes to EU hosting and to AI and SMS providers. | Recorded, spoken-language consent at farmer registration, stored with version and timestamp. Kafeneio Ai and each partner register with the PDPO. Data processing agreements with partners (partner as controller, Kafeneio Ai as processor) and with providers. A breach-notification procedure. |
+| Data Protection and Privacy Act, 2019 and its 2021 Regulations | No consent record, no registration with the Personal Data Protection Office, no cross-border transfer basis, though data goes to EU hosting and to AI and SMS providers. | Recorded, spoken-language consent at farmer registration, stored with version and timestamp. Mwanyi Ai and each partner register with the PDPO. Data processing agreements with partners (partner as controller, Mwanyi Ai as processor) and with providers. A breach-notification procedure. |
 | National Coffee Act and MAAIF | Farmers must be registered and buyers and processors licensed. | Store MAAIF registration number and the organization's licence number and expiry. |
 | UCC | Sender ID and shortcode approval. | See T3. |
 | Agricultural chemicals rules | AI may recommend unregistered products. | See T8. |

@@ -1,5 +1,5 @@
 /*
- * Kafeneio Ai service worker: makes the app shell open with no network.
+ * Mwanyi Ai service worker: makes the app shell open with no network.
  *
  * Data does not live here. Records are in IndexedDB (Dexie) and are sent by the sync
  * outbox in the page. This worker only caches the pages and static files needed to open
@@ -8,8 +8,8 @@
  * Bump VERSION on every deploy that changes the shell.
  */
 const VERSION = "v1";
-const SHELL = `kafeneio-shell-${VERSION}`;
-const STATIC = `kafeneio-static-${VERSION}`;
+const SHELL = `mwanyi-shell-${VERSION}`;
+const STATIC = `mwanyi-static-${VERSION}`;
 const ROUTES = ["/", "/login", "/intake", "/farmers", "/farmers/new", "/planting", "/market-board", "/dashboard", "/lots", "/admin"];
 
 self.addEventListener("install", (event) => {
@@ -24,7 +24,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("kafeneio-") && k !== SHELL && k !== STATIC).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("mwanyi-") && k !== SHELL && k !== STATIC).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -68,7 +68,7 @@ self.addEventListener("fetch", (event) => {
 
 // Background Sync (Chromium only): wake any open page and ask it to drain the outbox.
 self.addEventListener("sync", (event) => {
-  if (event.tag === "kafeneio-outbox") {
+  if (event.tag === "mwanyi-outbox") {
     event.waitUntil(self.clients.matchAll().then((cs) => cs.forEach((c) => c.postMessage({ type: "sync-outbox" }))));
   }
 });

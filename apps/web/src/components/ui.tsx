@@ -2,7 +2,7 @@ import clsx from "clsx";
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from "react";
 
 /*
- * shadcn-style primitives recolored and re-spaced to the Kafeneio Ai tokens
+ * shadcn-style primitives recolored and re-spaced to the Mwanyi Ai tokens
  * (docs/BRAND_IDENTITY.md section 5). Controls are 48 px tall for thumbs and sunlight.
  * Every control has a visible hover, focus and pressed state.
  */

@@ -1,9 +1,10 @@
-# Kafeneio Ai — Brand Identity
+# Mwanyi Ai — Brand Identity
 
-**Version:** 2.0
+**Version:** 3.0
 **Date:** November 30, 2026
-**Direction:** Attic Meander, chosen by the founder from five rendered directions. The other four were deleted.
 **Status:** Final for the pilot. Assets are in [brand-assets/](brand-assets/). Preview: [brand-assets/preview.png](brand-assets/preview.png).
+
+History: the product was first named Kafeneio Ai. The founder chose the "Attic Meander" look from five rendered directions, then renamed the product to Mwanyi Ai and asked to keep that look. Version 3.0 is the same symbol, colors and type with the new name. The Greek capitals line was removed from the logo. All earlier options and assets were deleted.
 
 Every hex below is computed from its OKLCH value by [brand-assets/src/build_brand.py](brand-assets/src/build_brand.py). Every text pairing is contrast-checked in [brand-assets/tokens/contrast.md](brand-assets/tokens/contrast.md).
 
@@ -12,22 +13,22 @@ Every hex below is computed from its OKLCH value by [brand-assets/src/build_bran
 ## 1. Brand Strategy
 
 ### Name
-**Kafeneio Ai**
-- *Kafeneio* = coffee house (Greek: καφενείο, capitals ΚΑΦΕΝΕΙΟ). *Ai* = artificial intelligence.
-- Pronunciation: kaf-eh-NEH-oh eye
-- Written "Kafeneio Ai" with a space and a lowercase i. Never "KafeneioAI" or "Kafeneio AI".
-- Domain: not yet purchased. See [NAME_CHECK.md](NAME_CHECK.md).
+**Mwanyi Ai**
+- *Mwanyi* is from the Luganda word for coffee, *emmwanyi*. *Ai* = artificial intelligence.
+- Pronunciation: MWAH-nyee eye
+- Written "Mwanyi Ai" with a space and a lowercase i. Never "MwanyiAI" or "Mwanyi AI".
+- Domain: **mwanyi.io** (to be purchased). See [NAME_CHECK.md](NAME_CHECK.md) for the conflicts found.
 
 ### The idea
 
-Attic black-figure pottery: black glaze on fired clay, bordered by a meander. The meander (Greek key) is one line that never breaks. A chain of custody is the same thing. The brand is Greek in its name, its letters and its line, and Ugandan in its material: terracotta is also the color of murram soil and of a ripe coffee cherry.
+Black and fired clay, joined by one line that never breaks. The bean's crease and the line over the name are the same right-angle key line. A chain of custody is the same thing: one unbroken line from plot to container. Terracotta is the color of Uganda's murram soil and of a ripe coffee cherry.
 
 ### Personality
 
 | Trait | How it shows |
 |-------|--------------|
 | **Trustworthy** | Black and clay, plain language, numbers that line up |
-| **Rooted** | A real Greek typeface from the Greek Font Society. Real Greek spelling in the logo. No imitation Greek letters. |
+| **Rooted** | A Luganda name. Soil and cherry color. No safari clichés. |
 | **Intelligent** | "Ai" is one clay tile. No sparkles, no glow. |
 | **B2B serious** | Built for a compliance manager's desk and a clerk's phone in sunlight |
 
@@ -46,27 +47,26 @@ From [design_base.md](design_base.md), "Lessons from Reels".
 
 ## 2. Logo
 
-### 2.1 Symbol: the meander bean
+### 2.1 Symbol: the key-line bean
 
-A coffee bean whose crease is one unit of a Greek key.
+A coffee bean whose crease is one unit of a key pattern (a meander).
 
 - The **bean** is the product.
-- The **crease** is the meander: one unbroken line with right-angle turns. It stands for the chain of custody from plot to container.
+- The **crease** is one unbroken line with right-angle turns. It stands for the chain of custody from plot to container.
 
 The key is cut out of the bean, not painted on it, so the mark works on any background. The symbol is one color. It carries no accent.
 
-### 2.2 Wordmark: the signboard
+### 2.2 Wordmark: name, key line and tile
 
-The wordmark is a composition, not a line of type. It is built like the painted sign over a kafeneio door.
+The wordmark is a composition, not a line of type.
 
 | Element | What it is |
 |---------|------------|
-| **ΚΑΦΕΝΕΙΟ** | The name in Greek capitals, small and widely tracked, on the top line |
-| **Key line** | A single rule that starts with a right-angle hook, runs the width of the sign, and turns down at the far end to meet the tile. It repeats the geometry of the bean's crease. |
-| **Kafeneio** | The Latin name, large, in GFS Didot |
+| **Key line** | A single rule that starts with a right-angle hook above the M, runs over the name, and turns down at the far end to meet the tile. It repeats the geometry of the bean's crease. It sits above the name because the y of Mwanyi descends below it. |
+| **Mwanyi** | The name, large, in GFS Didot |
 | **Ai tile** | "Ai" reversed out of a square terracotta tile standing on the baseline. The only color in the logo. |
 
-Typeface: **GFS Didot**, by the Greek Font Society, based on the Greek types the Didot family cut in Paris in 1805 for modern Greek printing. Greek and Latin come from the same design, so ΚΑΦΕΝΕΙΟ and Kafeneio belong together. All lettering is outlined in the SVG files.
+Typeface: **GFS Didot** (Greek Font Society, SIL OFL). A high-contrast Didone with sharp, flat serifs that echo the right angles of the key line. All lettering is outlined in the SVG files.
 
 | Part | On light | On dark |
 |------|----------|---------|
@@ -78,9 +78,9 @@ Typeface: **GFS Didot**, by the Greek Font Society, based on the Greek types the
 
 | File | Use |
 |------|-----|
-| `logo/lockup-light.svg`, `lockup-dark.svg` | **Primary.** Bean plus signboard. Light = for light backgrounds. |
-| `logo/lockup-compact-light.svg`, `lockup-compact-dark.svg` | Small sizes. No Greek line. The key line runs under the name and hooks up to the tile. |
-| `logo/wordmark-light.svg`, `wordmark-dark.svg` | Signboard without the bean, where the bean is already present |
+| `logo/lockup-light.svg`, `lockup-dark.svg` | **Primary.** Bean, key line, name and tile. Light = for light backgrounds. |
+| `logo/lockup-compact-light.svg`, `lockup-compact-dark.svg` | Small sizes. Same composition with a heavier key line so it does not vanish. |
+| `logo/wordmark-light.svg`, `wordmark-dark.svg` | Key line, name and tile without the bean, where the bean is already present |
 | `logo/symbol-light.svg`, `symbol-dark.svg` | Bean alone |
 | `logo/symbol-mono.svg` | One color, inherits `currentColor`. Stamps, embossing, sack printing. |
 | `favicon/favicon.svg` | Modern browsers |
@@ -95,13 +95,13 @@ The app icon is a terracotta tile with a limewash-white bean. At 16 and 32 px th
 ### 2.4 Lockup rules
 
 - **Proportions** are built into the files. Do not rebuild the lockup by hand or reset the type.
-- **Clear space:** the height of the capital K on all four sides.
+- **Clear space:** the height of the capital M on all four sides.
 - **Which lockup:**
-  - 220 px wide or more on screen (45 mm in print): primary lockup
-  - 120 to 220 px: compact lockup. The Greek line is too small to read below 220 px.
-  - Under 120 px: bean alone. Minimum 16 px.
+  - 200 px wide or more on screen (40 mm in print): primary lockup
+  - 110 to 200 px: compact lockup
+  - Under 110 px: bean alone. Minimum 16 px.
 - **Backgrounds:** light variant on white, `stone-50`, `stone-100`. Dark variant on `glaze-950`, `glaze-900`. On photographs or any mid-tone, put the logo in a solid panel.
-- **Never:** stretch, rotate, outline, add a shadow, recolor the bean terracotta, recolor the tile, remove the key line, set the name as plain text in another typeface, or replace Greek letters with look-alike Latin ones.
+- **Never:** stretch, rotate, outline, add a shadow, recolor the bean terracotta, recolor the tile, remove the key line, or set the name as plain text in another typeface.
 
 ---
 
@@ -223,7 +223,7 @@ No Inter, Roboto, Open Sans, Montserrat, Poppins, Lato, Playfair Display, Instru
 
 | Role | Typeface | Weights | Source | License |
 |------|----------|---------|--------|---------|
-| **Logo wordmark** | GFS Didot | Regular | Google Fonts (Greek Font Society) | SIL OFL 1.1 |
+| **Logo wordmark** | GFS Didot | Regular | Google Fonts | SIL OFL 1.1 |
 | **Headings and data display** | GFS Didot | Regular | Google Fonts | SIL OFL 1.1 |
 | **Body and UI** | Schibsted Grotesk | 400, 500, 600 | Google Fonts | SIL OFL 1.1 |
 | **Monospace for tabular figures** | Azeret Mono | 400, 500 | Google Fonts | SIL OFL 1.1 |
@@ -232,7 +232,7 @@ Three families load in the app. The logo is outlined and loads nothing.
 
 ### 4.1 Why these
 
-- **GFS Didot** is the brand's Greek voice. It has one weight, so heading hierarchy comes from size, which keeps pages calm. Its hairlines are thin, so it is never set below 20 px and never used for body text or form labels.
+- **GFS Didot** is the brand's display voice. It has one weight, so heading hierarchy comes from size, which keeps pages calm. Its hairlines are thin, so it is never set below 20 px and never used for body text or form labels.
 - **Schibsted Grotesk** was drawn for a news publisher: dense reading at small sizes, open shapes that hold up on a cheap screen in sunlight. It does the work. Didot does the signing.
 - **Azeret Mono** for price and weight columns. Zero is distinct from O, one from l.
 
@@ -240,15 +240,15 @@ Three families load in the app. The logo is outlined and loads nothing.
 
 Checked by reading each font file's character map and feature table.
 
-| Typeface | ŋ and Ŋ | Latin Extended-A | Greek | Tabular figures |
-|----------|---------|------------------|-------|-----------------|
-| GFS Didot | Yes | 127 of 128 | Full | `tnum` feature |
-| Schibsted Grotesk | Yes | 127 of 128 | No (not needed in UI) | `tnum` feature |
-| Azeret Mono | Yes | 126 of 128 | No | Monospaced, and `tnum` |
+| Typeface | ŋ and Ŋ | Latin Extended-A | Tabular figures |
+|----------|---------|------------------|-----------------|
+| GFS Didot | Yes | 127 of 128 | `tnum` feature |
+| Schibsted Grotesk | Yes | 127 of 128 | `tnum` feature |
+| Azeret Mono | Yes | 126 of 128 | Monospaced, and `tnum` |
 
 Luganda ŋ and Ŋ and Kiswahili are covered in all three. Rejected by the same check: Atkinson Hyperlegible (no ŋ), Hanken Grotesk, Rethink Sans, Spline Sans Mono and Martian Mono (no tabular feature), Alegreya (old-style figures by default).
 
-GFS Didot must be self-hosted with its full character set. Do not rely on a Greek-only subset.
+GFS Didot is self-hosted from the full font file, so its Latin Extended glyphs are always present.
 
 ### 4.3 Scale and rules
 
@@ -267,7 +267,7 @@ GFS Didot must be self-hosted with its full character set. Do not rely on a Gree
 - `font-variant-numeric: tabular-nums` on every price, weight, percentage and count. Right-align numeric columns.
 - Line length 45 to 75 characters for prose.
 - `text-wrap: balance` on headings, `pretty` on paragraphs.
-- Sentence case. No all-caps labels in the UI. Capitals are reserved for ΚΑΦΕΝΕΙΟ in the logo.
+- Sentence case. No all-caps labels in the UI.
 - No italic serif word dropped into a headline.
 - Units are written with a space: `48.0 kg`, `UGX 79,200`, `12.5 %`.
 
@@ -362,11 +362,11 @@ Rules:
 | Schibsted Grotesk | SIL Open Font License 1.1 | Google Fonts |
 | Azeret Mono | SIL Open Font License 1.1 | Google Fonts |
 | Lucide icons | ISC | lucide.dev |
-| Symbol and lockups | Original work for Kafeneio Ai | `brand-assets/src/build_brand.py` |
+| Symbol and lockups | Original work for Mwanyi Ai | `brand-assets/src/build_brand.py` |
 
 Each font's `OFL.txt` was confirmed present in the google/fonts repository. The OFL permits commercial use, embedding and outlining.
 
-Honest note on distinctiveness: the bean and the Greek key are both widely used motifs on their own. What is specific to Kafeneio Ai is the combination: the key cut as the bean's crease, and the signboard composition with the Greek name and the Ai tile. A trademark search for the name and the mark has not been done and should be before any print spend. See [NAME_CHECK.md](NAME_CHECK.md).
+Honest note on distinctiveness: the bean and the key pattern are both widely used motifs on their own. What is specific to Mwanyi Ai is the combination: the key cut as the bean's crease, repeated as the line over the name, with the Ai tile. The word "mwanyi" is the ordinary Luganda word for coffee, so the name alone is weak as a trademark and the logo carries more of the distinctiveness. A trademark search for the name and the mark has not been done and should be before any print spend. See [NAME_CHECK.md](NAME_CHECK.md).
 
 ---
 
@@ -381,6 +381,7 @@ Honest note on distinctiveness: the bean and the Greek key are both widely used 
 - [x] No sparkle icons or pulsing dots
 - [x] One accent color (terracotta). Green, crimson and ochre appear only as status.
 - [x] Wordmark is a composition, not plain text on a line
+- [x] No leftover references to the old name in logo files
 - [x] 4-pt spacing, one radius family
 - [x] Body text 16 px or larger
 - [x] Tabular figures on prices, weights and counts

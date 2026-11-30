@@ -12,7 +12,7 @@ export function receiptCode(prefix: string, rand: () => number = Math.random): s
   } else {
     for (let i = 0; i < 4; i++) s += ALPHABET[Math.floor(rand() * ALPHABET.length)];
   }
-  return `${prefix.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 3) || "KAF"}-${s}`;
+  return `${prefix.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 3) || "MWA"}-${s}`;
 }
 
 export function totalUgx(netKg: number, unitPriceUgx: number): number {

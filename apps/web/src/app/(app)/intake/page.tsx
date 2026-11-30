@@ -69,7 +69,7 @@ export default function IntakePage() {
     let photoBlobId: string | null = null;
     if (photo) { photoBlobId = id; await storePhoto(id, photo); }
     const r: Receipt = {
-      id, receiptCode: receiptCode(session?.orgPrefix ?? "KAF"), farmerId: farmerId!, plotId: plotId || null,
+      id, receiptCode: receiptCode(session?.orgPrefix ?? "MWA"), farmerId: farmerId!, plotId: plotId || null,
       coffeeForm: form, grossWeightKg: num(gross), netWeightKg: netKg,
       deductionReason: reason.trim() || null, moisturePct: moisture.trim() ? num(moisture) : null,
       clerkGrade: grade, unitPriceUgx: price.trim() ? unit : null, totalPaidUgx: total,

@@ -1,4 +1,4 @@
-# Kafeneio Ai — User Flows
+# Mwanyi Ai — User Flows
 
 **Version 1.1.** Amended after the loophole review. References like (T1) point to [LOOPHOLE_ANALYSIS.md](LOOPHOLE_ANALYSIS.md).
 
@@ -38,7 +38,7 @@ Example prices in this file are illustrative only.
 4. **Record waits in the outbox** until the phone finds network.
 5. **On sync** the server:
    - Sends the SMS receipt in the farmer's language, from a reviewed template:
-     "Kafeneio: 48.0 kg red cherry, grade FAQ. UGX 79,200. Receipt MBL-7K2Q."
+     "Mwanyi Ai: 48.0 kg red cherry, grade FAQ. UGX 79,200. Receipt MBL-7K2Q."
    - Runs the AI defect scan on the photo and stores it beside the clerk's grade. A large gap is flagged to the manager. The payout does not change.
 6. **End of day** → manager groups receipts into a collection batch in `/lots`. Segregated and conventional receipts go to separate batches. The system refuses to mix them into a segregated batch.
 
@@ -107,7 +107,7 @@ Sell Ready by SMS and WhatsApp advice come after the pilot. (T3)
 **User:** Operations lead at a partner organization
 **Goal:** Get the team working on day one
 
-1. **Sign in** with the phone number Kafeneio Ai enrolled.
+1. **Sign in** with the phone number Mwanyi Ai enrolled.
 2. **Invite users** → phone, name, role.
 3. **Add collection centers** → name, district, location, buying days, accepted forms, scale verification date.
 4. **Post prices** per center and coffee form.

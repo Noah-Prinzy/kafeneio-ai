@@ -1,4 +1,4 @@
-# Kafeneio Ai — Execution Roadmap
+# Mwanyi Ai — Execution Roadmap
 
 **Version 1.1.** Amended after the loophole review. References like (P1) point to [LOOPHOLE_ANALYSIS.md](LOOPHOLE_ANALYSIS.md).
 

@@ -32,7 +32,7 @@ export function SharedPack() {
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-8">
-      <Image src="/lockup-compact-light.svg" alt="Kafeneio Ai" width={200} height={41} priority className="h-10 w-auto self-start" />
+      <Image src="/lockup-compact-light.svg" alt="Mwanyi Ai" width={172} height={40} priority className="h-10 w-auto self-start" />
       {error && <Notice tone="stop">{error}</Notice>}
       {!pack && !error && <p className="text-muted-foreground">Loading</p>}
       {pack && (

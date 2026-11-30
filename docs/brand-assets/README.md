@@ -1,14 +1,14 @@
-# Kafeneio Ai brand assets
+# Mwanyi Ai brand assets
 
 Rules for using these files are in [../BRAND_IDENTITY.md](../BRAND_IDENTITY.md).
 
 ```
 logo/
-  lockup-light.svg            primary lockup (bean + signboard) for light backgrounds
+  lockup-light.svg            primary lockup (bean, key line, name, Ai tile) for light backgrounds
   lockup-dark.svg             primary lockup for dark backgrounds
-  lockup-compact-light.svg    small sizes, no Greek line
+  lockup-compact-light.svg    small sizes, heavier key line
   lockup-compact-dark.svg
-  wordmark-light.svg          signboard without the bean
+  wordmark-light.svg          key line, name and tile without the bean
   wordmark-dark.svg
   symbol-light.svg            bean alone, light backgrounds
   symbol-dark.svg             bean alone, dark backgrounds

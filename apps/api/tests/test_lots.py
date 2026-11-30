@@ -308,7 +308,7 @@ def test_invalid_codes(code):
 
 @pytest.mark.parametrize(
     ("name", "prefix"),
-    [("Mbale Coffee", "MBL"), ("Kafeneio", "KFN"), ("Io", "IOX"), ("", "KAF"), ("123", "KAF"), ("Ea", "EAX")],
+    [("Mbale Coffee", "MBL"), ("Mwanyi", "MWN"), ("Io", "IOX"), ("", "MWA"), ("123", "MWA"), ("Ea", "EAX")],
 )
 def test_org_prefix(name, prefix):
     assert org_prefix(name) == prefix

@@ -14,16 +14,16 @@ import type { Session } from "@/lib/types";
 import { Button, Input } from "./ui";
 
 function subscribeSession(cb: () => void) {
-  window.addEventListener("kafeneio:session", cb);
+  window.addEventListener("mwanyi:session", cb);
   window.addEventListener("storage", cb);
   return () => {
-    window.removeEventListener("kafeneio:session", cb);
+    window.removeEventListener("mwanyi:session", cb);
     window.removeEventListener("storage", cb);
   };
 }
 let cached: { raw: string | null; value: Session | null } = { raw: null, value: null };
 function readSession(): Session | null {
-  const raw = localStorage.getItem("kafeneio.session");
+  const raw = localStorage.getItem("mwanyi.session");
   if (raw !== cached.raw) cached = { raw, value: getSession() };
   return cached.value;
 }
@@ -138,7 +138,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* HQ: sidebar on desktop */}
       {!field && (
         <aside className="hidden w-60 shrink-0 flex-col bg-chrome p-4 text-chrome-foreground lg:flex">
-          <Image src="/lockup-compact-dark.svg" alt="Kafeneio Ai" width={176} height={36} priority className="mb-8 h-9 w-auto self-start" />
+          <Image src="/lockup-compact-dark.svg" alt="Mwanyi Ai" width={155} height={36} priority className="mb-8 h-9 w-auto self-start" />
           <nav aria-label="Main" className="flex flex-col gap-1">
             {nav.map((n) => (
               <Link
@@ -162,7 +162,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className={clsx("flex min-h-14 items-center justify-between bg-chrome px-4 text-chrome-foreground", !field && "lg:hidden")}>
-          <Image src="/lockup-compact-dark.svg" alt="Kafeneio Ai" width={156} height={32} priority className="h-8 w-auto" />
+          <Image src="/lockup-compact-dark.svg" alt="Mwanyi Ai" width={138} height={32} priority className="h-8 w-auto" />
           <button className="min-h-11 px-2 text-sm underline underline-offset-2 hover:no-underline" onClick={() => clearSession()}>Sign out</button>
         </header>
         <SyncStatus />

@@ -25,7 +25,7 @@ from app.services.templates import (
 )
 
 RECEIPT_EN = (
-    "Kafeneio: {weight_kg} kg {coffee_form}, grade {grade}. UGX {amount_ugx}. Receipt {receipt_code}."
+    "Mwanyi: {weight_kg} kg {coffee_form}, grade {grade}. UGX {amount_ugx}. Receipt {receipt_code}."
 )
 LABELS = {"en": {"red_cherry": "red cherry", "faq": "FAQ"}, "xx": {"red_cherry": "XX-CHERRY"}}
 
@@ -35,7 +35,7 @@ def catalogue(lg_reviewed: bool = False) -> Catalogue:
         [
             Template("receipt", "en", RECEIPT_EN, True),
             Template(
-                "receipt_no_amount", "en", "Kafeneio: {weight_kg} kg {coffee_form}. {receipt_code}.", True
+                "receipt_no_amount", "en", "Mwanyi: {weight_kg} kg {coffee_form}. {receipt_code}.", True
             ),
             Template(
                 "receipt",
@@ -69,14 +69,14 @@ def receipt_sms(cat: Catalogue, language: str, amount: Decimal | None = Decimal(
 
 def test_english_receipt_matches_the_documented_example():
     message = receipt_sms(catalogue(), "en")
-    assert message.body == "Kafeneio: 48.0 kg red cherry, grade FAQ. UGX 79,200. Receipt MBL-7K2Q."
+    assert message.body == "Mwanyi: 48.0 kg red cherry, grade FAQ. UGX 79,200. Receipt MBL-7K2Q."
     assert message.language == "en" and not message.fell_back
 
 
 def test_unreviewed_language_is_never_sent_and_falls_back_to_english():
     message = receipt_sms(catalogue(lg_reviewed=False), "lg")
     assert message.language == "en" and message.requested_language == "lg" and message.fell_back
-    assert message.body.startswith("Kafeneio: 48.0 kg")
+    assert message.body.startswith("Mwanyi: 48.0 kg")
     assert "LG" not in message.body
 
 
@@ -146,7 +146,7 @@ def test_shipped_catalogue_renders_and_sends_english_for_luganda():
     cat = Catalogue.from_file()
     message = receipt_sms(cat, "lg")
     assert message.language == "en"
-    assert message.body == "Kafeneio: 48.0 kg red cherry, grade FAQ. UGX 79,200. Receipt MBL-7K2Q."
+    assert message.body == "Mwanyi Ai: 48.0 kg red cherry, grade FAQ. UGX 79,200. Receipt MBL-7K2Q."
     assert len(message.body) <= 160  # one SMS segment
     otp = cat.render("otp", "lg", {"code": "123456", "minutes": 5})
     assert "123456" in otp.body and otp.language == "en"
@@ -213,10 +213,10 @@ def test_africastalking_request_and_failure_handling():
         )
 
     client = httpx.Client(transport=httpx.MockTransport(handler))
-    provider = AfricasTalkingProvider("secret", "sandbox", "KAFENEIO", client=client)
+    provider = AfricasTalkingProvider("secret", "sandbox", "MWANYI", client=client)
     assert provider.send("+256700000001", "hi there").provider_message_id == "ATX9"
     assert "sandbox" in seen["url"] and seen["key"] == "secret"
-    assert "username=sandbox" in seen["body"] and "from=KAFENEIO" in seen["body"]
+    assert "username=sandbox" in seen["body"] and "from=MWANYI" in seen["body"]
 
     down = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(500)))
     failed = AfricasTalkingProvider("secret", "live-user", client=down).send("+256700000001", "hi")

@@ -1,4 +1,4 @@
-# Kafeneio Ai — Feature Specifications
+# Mwanyi Ai — Feature Specifications
 
 **Version 1.1.** Amended after the loophole review. References like (T1) point to [LOOPHOLE_ANALYSIS.md](LOOPHOLE_ANALYSIS.md).
 
@@ -89,7 +89,7 @@ Invariant: a farmer sees national indicative prices and only the centers of orga
 
 ### 7. Indicative Price Board — P1
 - Public page, no login
-- Entered by a Kafeneio Ai admin from the published MAAIF figures, with source and date shown. There is no API feed. (P9)
+- Entered by a Mwanyi Ai admin from the published MAAIF figures, with source and date shown. There is no API feed. (P9)
 - Kiboko, FAQ, Arabica Parchment
 
 ### 8. Collection Centers & "Sell Ready" Ping — P1 (PWA only)

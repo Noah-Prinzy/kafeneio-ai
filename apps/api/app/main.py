@@ -1,4 +1,4 @@
-"""Kafeneio Ai API. Routers live under /v1. OpenAPI is the contract for apps/web (T10)."""
+"""Mwanyi Ai API. Routers live under /v1. OpenAPI is the contract for apps/web (T10)."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from app.routers import admin, auth, farmers, intake, lots, market, planting, sy
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(
-        title="Kafeneio Ai API",
+        title="Mwanyi Ai API",
         version="0.1.0",
         description="Segregated lot tracking, plot mapping and EUDR evidence packs for coffee supply chains.",
     )

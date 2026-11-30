@@ -1,16 +1,16 @@
-# Kafeneio Ai — Product Plan
+# Mwanyi Ai — Product Plan
 
 **Version 1.1.** Amended November 30, 2026 after the loophole review. Every change traces to an item in [LOOPHOLE_ANALYSIS.md](LOOPHOLE_ANALYSIS.md), cited as (C1), (P2) and so on.
 
 ## Positioning Statement
 
-**For Ugandan coffee exporters, cooperatives, washing stations, and dry mills** who lose margin and risk losing EU buyers because intake is on paper, field tools are disconnected, and no lot can be traced back to mapped plots, **Kafeneio Ai** is a coffee supply chain intelligence platform that turns first-mile buying into segregated, plot-linked lots and a buyer-ready EUDR evidence pack, with an in-app AI planting hub for the agronomists and field agents who serve the same farmers.
+**For Ugandan coffee exporters, cooperatives, washing stations, and dry mills** who lose margin and risk losing EU buyers because intake is on paper, field tools are disconnected, and no lot can be traced back to mapped plots, **Mwanyi Ai** is a coffee supply chain intelligence platform that turns first-mile buying into segregated, plot-linked lots and a buyer-ready EUDR evidence pack, with an in-app AI planting hub for the agronomists and field agents who serve the same farmers.
 
-Kafeneio Ai sells to the economic buyer (exporters and cooperatives). Farmers pay nothing and get a receipt they can keep, a public price board, and crop health support through their field agent.
+Mwanyi Ai sells to the economic buyer (exporters and cooperatives). Farmers pay nothing and get a receipt they can keep, a public price board, and crop health support through their field agent.
 
 ## Vision
 
-Every coffee lot leaving a Kafeneio Ai customer for the EU carries a geolocation file and chain-of-custody record its importer can upload and defend, traced from farm receipt to export container. Every farmer in the supply shed gets a receipt for every delivery and crop advice in a language they read.
+Every coffee lot leaving a Mwanyi Ai customer for the EU carries a geolocation file and chain-of-custody record its importer can upload and defend, traced from farm receipt to export container. Every farmer in the supply shed gets a receipt for every delivery and crop advice in a language they read.
 
 ## Founding Team & Role Alignment
 
@@ -49,7 +49,7 @@ The "15 to 30 percent margin loss" figure from v1.0 is an unverified estimate. T
 
 Three points the v1.0 plan had wrong or incomplete:
 
-1. **Who files.** The Due Diligence Statement is filed in the EU Information System by the EU operator (the importer). The Ugandan exporter supplies the geolocation data and evidence. Kafeneio Ai's deliverable is that supply. (P2)
+1. **Who files.** The Due Diligence Statement is filed in the EU Information System by the EU operator (the importer). The Ugandan exporter supplies the geolocation data and evidence. Mwanyi Ai's deliverable is that supply. (P2)
 2. **Segregation, not mass balance.** The Commission's FAQ says mass balance does not fulfil EUDR. Coffee for the EU must be kept physically separate from coffee of unknown origin at every stage. (C1)
 3. **Two pillars.** Products must be deforestation-free after December 31, 2020 **and** legally produced under Ugandan law. (C2)
 
@@ -80,7 +80,7 @@ The split below is an internal resourcing rule. It does not appear in user-facin
 
 ## Farmer data position (C4, R1)
 
-- The buying organization is the data controller for records it collects. Kafeneio Ai is its processor.
+- The buying organization is the data controller for records it collects. Mwanyi Ai is its processor.
 - Consent is recorded at registration, read out in the farmer's language.
 - A farmer can get a copy of their own profile and plot data from their organization on request.
 - Farmer data is never sold and never shown to another organization.
@@ -138,12 +138,12 @@ Each phase opens on a gate, not a date.
 
 ## Relationship to the national registry (P8)
 
-MAAIF has run a national coffee farmer registration and plot mapping programme since October 2024. Kafeneio Ai is the commercial layer above it: intake, segregated lots and evidence packs. The MAAIF registration number is a first-class field, existing farmer lists can be imported by CSV, and data exchange with MAAIF is a partnership goal for the pilot.
+MAAIF has run a national coffee farmer registration and plot mapping programme since October 2024. Mwanyi Ai is the commercial layer above it: intake, segregated lots and evidence packs. The MAAIF registration number is a first-class field, existing farmer lists can be imported by CSV, and data exchange with MAAIF is a partnership goal for the pilot.
 
 ## Regulatory checklist before the first farmer is registered (R1)
 
 - [ ] Consent wording reviewed by a Ugandan lawyer and translated
-- [ ] Kafeneio Ai registered with the Personal Data Protection Office
+- [ ] Mwanyi Ai registered with the Personal Data Protection Office
 - [ ] Data processing agreement signed with each pilot partner
 - [ ] Partner's MAAIF licence number on file
 - [ ] SMS sender ID application submitted through Africa's Talking

@@ -1,7 +1,7 @@
-# Kafeneio Ai API.
+# Mwanyi Ai API.
 #
 # Build from the REPOSITORY ROOT, because the image also needs data/ (SMS templates):
-#   docker build -f apps/api/Dockerfile -t kafeneio-api .
+#   docker build -f apps/api/Dockerfile -t mwanyi-api .
 # On Railway or Render set the Dockerfile path to apps/api/Dockerfile and the
 # build context (root directory) to the repository root.
 FROM python:3.14-slim
@@ -21,7 +21,7 @@ WORKDIR /app
 COPY apps/api/pyproject.toml ./
 RUN mkdir app && touch app/__init__.py \
     && pip install . \
-    && pip uninstall -y kafeneio-api \
+    && pip uninstall -y mwanyi-api \
     && rm -rf app build *.egg-info
 
 COPY apps/api/app ./app
@@ -30,10 +30,10 @@ COPY apps/api/migrations ./migrations
 COPY data ./data
 
 # Non-root. .storage is the local-disk fallback used only when S3_ENDPOINT is unset.
-RUN useradd --system --uid 10001 --no-create-home kafeneio \
+RUN useradd --system --uid 10001 --no-create-home mwanyi \
     && mkdir -p /app/.storage \
-    && chown kafeneio /app/.storage
-USER kafeneio
+    && chown mwanyi /app/.storage
+USER mwanyi
 
 EXPOSE 8000
 

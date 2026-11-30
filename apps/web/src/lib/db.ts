@@ -19,7 +19,7 @@ export interface Meta {
  * Every write goes to its table AND to the outbox in one transaction, so a record
  * can never exist locally without also being queued for the server.
  */
-class KafeneioDB extends Dexie {
+class MwanyiDB extends Dexie {
   farmers!: Table<Farmer, string>;
   consents!: Table<Consent, string>;
   plots!: Table<Plot, string>;
@@ -32,7 +32,7 @@ class KafeneioDB extends Dexie {
   meta!: Table<Meta, string>;
 
   constructor() {
-    super("kafeneio");
+    super("mwanyi");
     this.version(1).stores({
       farmers: "id, fullName, phone, maaifRegistrationNo",
       consents: "id, farmerId",
@@ -48,9 +48,9 @@ class KafeneioDB extends Dexie {
   }
 }
 
-let _db: KafeneioDB | null = null;
-export function db(): KafeneioDB {
-  if (!_db) _db = new KafeneioDB();
+let _db: MwanyiDB | null = null;
+export function db(): MwanyiDB {
+  if (!_db) _db = new MwanyiDB();
   return _db;
 }
 

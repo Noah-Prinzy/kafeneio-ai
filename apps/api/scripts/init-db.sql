@@ -7,4 +7,4 @@
 --
 -- In production create this role yourself with a real password, before running
 -- the first migration.
-CREATE ROLE kafeneio_app LOGIN PASSWORD 'dev_app_password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
+CREATE ROLE mwanyi_app LOGIN PASSWORD 'dev_app_password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
