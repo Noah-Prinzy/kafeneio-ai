@@ -12,7 +12,7 @@
 | Loophole analysis | Done. 30 items in [LOOPHOLE_ANALYSIS.md](LOOPHOLE_ANALYSIS.md). |
 | Docs amended | Done. Plan, features, stack, roadmap, structure, user flows, README are at v1.1. |
 | Brand | Done. Chosen by the founder. Assets in [brand-assets/](brand-assets/). |
-| Rename to Mwanyi Ai | Done in docs, web and API. The repository and folder are still named `kafeneio-ai`. |
+| Rename to Mwanyi Ai | Done in docs, web and API. The local folder is renamed too. The GitHub repository is still named `kafeneio-ai`. |
 | App scaffold | Built and unit-tested. **Not yet run end to end**: no database or phone was available in the build environment. |
 
 ## 2. Loopholes found and fixes applied
