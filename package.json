@@ -1,0 +1,14 @@
+{
+  "name": "mwanyi-ai",
+  "private": true,
+  "description": "Mwanyi Ai: coffee intake, segregated lots and EUDR evidence packs.",
+  "scripts": {
+    "dev:web": "npm run dev --prefix apps/web",
+    "build:web": "npm run build --prefix apps/web",
+    "test:web": "npm test --prefix apps/web",
+    "lint:web": "npm run lint --prefix apps/web",
+    "typecheck:web": "npm run typecheck --prefix apps/web",
+    "test:api": "cd apps/api && python -m pytest -q",
+    "lint:api": "cd apps/api && python -m ruff check ."
+  }
+}

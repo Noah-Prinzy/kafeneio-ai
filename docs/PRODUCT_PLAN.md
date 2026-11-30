@@ -1,100 +1,157 @@
-# Kafeneio Ai — Product Plan
+# Mwanyi Ai — Product Plan
+
+**Version 1.1.** Amended November 30, 2026 after the loophole review. Every change traces to an item in [LOOPHOLE_ANALYSIS.md](LOOPHOLE_ANALYSIS.md), cited as (C1), (P2) and so on.
 
 ## Positioning Statement
 
-**For Ugandan coffee exporters, cooperatives, washing stations, and dry mills** who lose 15–30% of their margin and face EU market lockout due to paper-based intake, disconnected field tools, and unbroken traceability — **Kafeneio Ai** is a **Dual-Engine Coffee Supply Chain Intelligence Platform** that combines market-side EUDR compliance and lot traceability with an active in-app AI planting hub for agronomists and field agents.
+**For Ugandan coffee exporters, cooperatives, washing stations, and dry mills** who lose margin and risk losing EU buyers because intake is on paper, field tools are disconnected, and no lot can be traced back to mapped plots, **Mwanyi Ai** is a coffee supply chain intelligence platform that turns first-mile buying into segregated, plot-linked lots and a buyer-ready EUDR evidence pack, with an in-app AI planting hub for the agronomists and field agents who serve the same farmers.
 
-Unlike farmer-only apps that struggle to monetize, Kafeneio Ai targets the paying economic buyer (exporters and cooperatives) while giving farmers free tools that create supply-side lock-in.
+Mwanyi Ai sells to the economic buyer (exporters and cooperatives). Farmers pay nothing and get a receipt they can keep, a public price board, and crop health support through their field agent.
 
 ## Vision
 
-Every coffee export container leaving Uganda carries a validated, GPS/polygon-verified EUDR Due Diligence Statement, with unbroken chain-of-custody from farm receipt to export container — and every farmer in the supply shed gets fair weights, instant SMS receipts, and AI-powered crop health support.
+Every coffee lot leaving a Mwanyi Ai customer for the EU carries a geolocation file and chain-of-custody record its importer can upload and defend, traced from farm receipt to export container. Every farmer in the supply shed gets a receipt for every delivery and crop advice in a language they read.
 
 ## Founding Team & Role Alignment
 
 | Name | Role | Responsibility |
 |------|------|---------------|
-| **JohnPaul** | Founder | Lead exporter, dry-mill, and cooperative union partnerships in Kampala, Central Region, and Mbale/Bugisu; oversee field onboarding and pilot feedback. |
-| **Noah** | Core-builder | Offline PWA & Field UX ownership: Next.js App Router, Dexie.js offline queue, map polygon capture, `/intake`, `/planting`, `/market-board` views. |
-| **Eden Kiseka** | Core-builder | Backend, PostGIS & EUDR Engine: FastAPI, PostgreSQL/PostGIS schema, Shapely GeoJSON validation, deforestation risk checks, mass-balance lot lineage. |
-| **Saidi** | Core-builder | AI & Multilingual Comms Pipeline: Gemini 2.5 Flash/Pro vision & Luganda/Kiswahili prompts + Africa's Talking SMS/WhatsApp integration. |
+| **JohnPaul** | Founder | Exporter, dry-mill, and cooperative union partnerships in Kampala, Central Region, and Mbale/Bugisu. Field onboarding and pilot feedback. **Added:** SMS sender ID application on day 1, data-protection registration, MAAIF data-exchange conversation, translator sourcing. |
+| **Noah** | Core-builder | Offline PWA & Field UX: Next.js App Router, Dexie.js sync outbox, plot capture, `/intake`, `/planting`, `/market-board` views. |
+| **Eden Kiseka** | Core-builder | Backend, PostGIS & EUDR Engine: FastAPI, PostgreSQL/PostGIS schema, geometry validation, deforestation risk screening, segregated lot lineage, evidence packs. |
+| **Saidi** | Core-builder | AI & Multilingual Comms: vision and agronomy prompts, message template catalogue, Africa's Talking SMS integration. |
 
 ## Status
 
-**LOCKED FOR 30-DAY PILOT** — Date Locked: November 30, 2026
+**LOCKED FOR 30-DAY PILOT.** Date locked: November 30, 2026. Amended the same day (v1.1). Scope is tiered P0/P1/P2 in [FEATURES.md](FEATURES.md).
 
 ## The Locked-In Problem
 
-Ugandan coffee exporters, cooperatives, and washing stations lose **15–30% of their margin** — and risk full EU market lockout — because they rely on:
+Ugandan coffee exporters, cooperatives, and washing stations lose margin and risk EU market lockout because they rely on:
 
-- Paper receipts that can be manipulated
-- Disconnected field tools that don't talk to each other
+- Paper receipts that can be altered
+- Field tools that do not talk to each other
 - No unified digital intake across thousands of smallholders
 - No lot segregation at the dry mill
-- No active pre-harvest agronomic support
-- No transparent buying-station coordination
+- No pre-harvest agronomic support
+- No coordination with farmers on buying days
 
-The result: they cannot prevent pest/disease cherry damage on the farm, stop moisture/defect downgrades at the dry mill, or generate unbroken, GPS/polygon-verified EUDR Due Diligence Statements (DDS) per export container.
+The result: they cannot stop moisture and defect downgrades at the mill, cannot prove which plots a lot came from, and cannot give an EU buyer the plot-level geolocation that buyer must file.
 
-**EUDR Enforcement Timeline:**
-- Large/medium EU operators: **December 30, 2026**
-- Micro/small EU operators: **June 30, 2027**
-- Over 60% of Uganda's coffee is exported to Europe
-- Mixing even 5% unmapped coffee into a 19.2-ton container renders the entire shipment non-compliant
+The "15 to 30 percent margin loss" figure from v1.0 is an unverified estimate. The pilot measures it per partner before it is used in sales material.
+
+### EUDR timeline and what it requires
+
+- Large and medium EU operators and traders: **December 30, 2026**
+- Micro and small EU operators: **June 30, 2027**
+- Soluble coffee and coffee extracts come into scope on December 30, 2027
+- Europe is the main destination for Ugandan coffee
+
+Three points the v1.0 plan had wrong or incomplete:
+
+1. **Who files.** The Due Diligence Statement is filed in the EU Information System by the EU operator (the importer). The Ugandan exporter supplies the geolocation data and evidence. Mwanyi Ai's deliverable is that supply. (P2)
+2. **Segregation, not mass balance.** The Commission's FAQ says mass balance does not fulfil EUDR. Coffee for the EU must be kept physically separate from coffee of unknown origin at every stage. (C1)
+3. **Two pillars.** Products must be deforestation-free after December 31, 2020 **and** legally produced under Ugandan law. (C2)
 
 ## Strategic Architecture: Dual-Engine Decision
 
-Rather than choosing market side or planting side exclusively — or building an unmonetizable farmer-only tool — Kafeneio Ai uses a **Dual-Engine Architecture**:
+The split below is an internal resourcing rule. It does not appear in user-facing copy, where users see only the screens for their role. (C3)
 
 | Engine | Focus | What It Solves | Who Pays |
 |--------|-------|---------------|----------|
-| **Primary (70%)** | Market Side | First-mile intake accuracy, AI sample defect grading, dry-mill mass-balance lot segregation, automated EUDR plot-to-container compliance | Exporters, cooperative unions, washing stations |
-| **Secondary (30%)** | Planting Side | Pre-harvest crop loss from CLR, CBD, BCTB; premature green-cherry picking; poor drying practices | Subsidized by exporter/coop subscription |
-| **Bridge** | Farmer Directory | Daily MAAIF indicative farmgate prices, verified collection center locator, "Sell Ready" harvest ping | Free (ecosystem access) |
+| **Primary (70%)** | Market Side | First-mile intake accuracy, sample defect screening, segregated lot tracking with weight reconciliation, buyer-ready EUDR evidence packs | Exporters, cooperative unions, washing stations |
+| **Secondary (30%)** | Planting Side | Pre-harvest crop loss from CLR, CBD, BCTB. Premature green-cherry picking. Poor drying practice. | Included in the subscription |
+| **Bridge** | Farmer Directory | National indicative farmgate prices, collection centers of the farmer's own organizations, "Sell Ready" ping | Free |
 
 ## How the Platform Serves Both Audiences
 
-### For Low-Scale Smallholder Farmers (Free Access)
-- **Fair Weights & Instant Receipts:** Automated SMS receipts in Luganda, Kiswahili, or English immediately upon weighing — eliminates paper manipulation and hidden deductions
-- **Price & Buyer Clarity:** Daily indicative farmgate price boards and verified local collection center schedules protect farmers from middleman price distortion
-- **Active Crop Doctor:** Free AI leaf/berry disease scanning and localized agronomy advice protect yield and help farmers earn quality premiums
+### Smallholder farmers (free)
+- **A receipt they keep.** An SMS receipt for every delivery in English or Luganda, with Lumasaba added for the Mbale partner after native review. Sent when the agent's phone syncs. The agent's screen shows a receipt code at the scale.
+- **Price clarity.** A public price board with indicative farmgate ranges, source and date shown.
+- **Crop health.** AI leaf and berry scans through their field agent, labelled advisory.
 
-### For Higher-Ups — Exporters, Cooperative Unions & Mill Managers (Paid B2B)
-- **1-Click EUDR Export Compliance:** Automated GPS/polygon aggregation, post-December 31, 2020 deforestation risk checks, and validated `.geojson` + chain-of-custody packs per export container
-- **Margin Protection:** AI bean/cherry defect grading at intake and strict mass-balance lot tracking prevent wet or defective batches from ruining dry-mill out-turns
-- **Supply-Shed Visibility:** Real-time dashboards tracking field-agent buying volumes, upcoming harvest readiness forecasts, and pest outbreak heatmaps across their farmer network
+### Exporters, cooperative unions and mill managers (paid)
+- **Buyer-ready EUDR evidence.** Plot geolocation, deforestation risk screening, legality checklist and chain of custody per lot, exported as a file the EU importer can load.
+- **Margin protection.** Moisture and defect capture at intake, and a guard that stops unmapped coffee entering an EU-bound lot.
+- **Supply-shed visibility.** Buying volumes by agent, mapping progress, and disease reports across the farmer network.
 
-## Success Metrics (30-Day Pilot / First 6 Months)
+### EU importers (not a customer, a beneficiary)
+- A read-only link to the evidence pack for the lots they buy. They are the reason the exporter pays. (P6)
 
-### Month 1 (Pilot Proof)
+## Farmer data position (C4, R1)
+
+- The buying organization is the data controller for records it collects. Mwanyi Ai is its processor.
+- Consent is recorded at registration, read out in the farmer's language.
+- A farmer can get a copy of their own profile and plot data from their organization on request.
+- Farmer data is never sold and never shown to another organization.
+- A farmer sees prices and centers only for organizations they are registered with. (C5)
+
+## Pricing (hypotheses to validate with pilot partners) (P4)
+
+| Tier | Monthly | For | Includes |
+|------|---------|-----|----------|
+| **Starter** | $149 | A washing station or primary cooperative, up to 1,000 farmers | 5 seats, intake, registry, lots, 2,000 SMS a month |
+| **Growth** | $499 | A cooperative union or mid-size exporter, up to 10,000 farmers | 25 seats, evidence packs, planting hub, 10,000 SMS a month |
+| **Enterprise** | $1,500 | Large exporters, multiple supply sheds | Unlimited seats, importer share links, CSV/ERP exchange, support terms |
+| **Usage** | $4 per MT | All tiers | Charged only on tonnes issued in an EUDR evidence pack |
+
+Rules:
+- Annual contract, invoiced in the customer's harvest months, in UGX or USD.
+- **Sponsored plan:** an exporter can pay for the cooperatives and washing stations that supply it.
+- SMS beyond the allowance is billed at cost. Receipts are never cut off.
+- Pilot partners pay nothing for 30 days and are asked for a signed intent to convert on first accepted pack.
+
+None of these prices has been tested with a buyer. The pilot includes a pricing interview with each partner.
+
+## Success Metrics
+
+### Month 1 (Pilot proof, measured at January 16, 2027) (P1, P7)
 - 3 active Ugandan buying organizations
-- ≥500 smallholder plots mapped with valid GPS/polygons
-- ≥1 complete EUDR container GeoJSON pack generated
-- ≥150 active `/planting` AI diagnostic/advisory sessions
+- ≥500 plots mapped with valid geometry and recorded consent
+- ≥1 evidence pack for a real segregated lot that validates against the EU GeoJSON file description and that one EU buyer confirms loads in the Information System's acceptance environment
+- Stretch: one full 19.2 MT container pack
+- ≥50 planting hub sessions (was 150; the hub is P1)
 
-### Operational Speed & Reliability
-- <30 seconds average offline intake logging time
-- ≥99% offline-to-cloud sync completion rate
+### Operational speed and reliability
+- Under 30 seconds median to log an intake offline
+- ≥99% of offline records synced within 24 hours of the device regaining network
+- Zero receipts lost
 
-### Months 2–6 (Commercial Traction)
-- 15+ paying B2B organizations across Uganda
-- ≥5,000 MT of coffee traced
-- ≥$7,500 MRR
-- ≥40% of registered farmers receiving SMS receipts, checking daily prices, or using the `/planting` AI Hub
-- Measurable reduction in dry-mill moisture/defect rejections across pilot lots
+### Months 2–6 (Commercial traction)
+- 15+ paying organizations in Uganda
+- ≥5,000 MT traced, of which the EUDR-pack share is reported separately
+- ≥$7,500 subscription MRR. Usage revenue is reported separately.
+- ≥40% of registered farmers have received at least one SMS receipt
+- Measured change in moisture and defect rejections at pilot mills against their own baseline
 
-## Geographic Expansion Roadmap
+## Geographic Expansion Roadmap (P5)
 
-| Phase | Region | Timeline | Focus |
-|-------|--------|----------|-------|
-| Phase 1 | Uganda | Months 1–3 | Beachhead: 3 pilot partners, 500+ farms, first EUDR container |
-| Phase 2 | East Africa | Months 4–9 | Kenya (wet factories), Rwanda (washing stations), Tanzania (AMCOS unions) |
-| Phase 3 | Pan-Africa | Months 10–18 | Ethiopia, Côte d'Ivoire, Ghana |
-| Phase 4 | Global | Months 18+ | Vietnam, Colombia, Honduras |
+Each phase opens on a gate, not a date.
+
+| Phase | Region | Gate to open | Focus |
+|-------|--------|-------------|-------|
+| Phase 1 | Uganda | — | 3 pilot partners, 500+ plots, first accepted evidence pack |
+| Phase 2 | Rwanda, Tanzania, then Kenya | 10 paying Ugandan organizations and one renewal | Washing stations (Rwanda), AMCOS unions (Tanzania). Kenya last, since its auction and factory system needs different lot logic. Kiswahili reviewed by native speakers. |
+| Phase 3 | Ethiopia, Burundi, DRC | Two Phase 2 countries live | Coffee origins. Ethiopia needs Amharic and Afaan Oromo. |
+| Option | Côte d'Ivoire, Ghana | Separate decision | These are cocoa origins. The EUDR engine applies, but buyers and national systems differ. |
+| Phase 4 | Vietnam, Colombia, Honduras | Phase 3 live | Partner-led |
+
+## Relationship to the national registry (P8)
+
+MAAIF has run a national coffee farmer registration and plot mapping programme since October 2024. Mwanyi Ai is the commercial layer above it: intake, segregated lots and evidence packs. The MAAIF registration number is a first-class field, existing farmer lists can be imported by CSV, and data exchange with MAAIF is a partnership goal for the pilot.
+
+## Regulatory checklist before the first farmer is registered (R1)
+
+- [ ] Consent wording reviewed by a Ugandan lawyer and translated
+- [ ] Mwanyi Ai registered with the Personal Data Protection Office
+- [ ] Data processing agreement signed with each pilot partner
+- [ ] Partner's MAAIF licence number on file
+- [ ] SMS sender ID application submitted through Africa's Talking
 
 ## Out of Scope for MVP
 
-- Open speculative farmer-to-buyer marketplace (causes side-selling, alienates paying exporters)
-- Payment escrow (Phase 2+)
-- Physical logistics/warehousing (Phase 3+)
+- Open farmer-to-buyer marketplace. Farmers never see organizations they are not registered with. (C5)
+- Payment escrow and mobile money disbursement (Phase 2+)
+- Physical logistics and warehousing (Phase 3+)
 - Consumer retail app (Phase 4+)
+- Filing a Due Diligence Statement on anyone's behalf

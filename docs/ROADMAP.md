@@ -1,89 +1,133 @@
-# Kafeneio Ai — Execution Roadmap
+# Mwanyi Ai — Execution Roadmap
 
-## Phase 1 — Uganda Beachhead (Months 1–3)
+**Version 1.1.** Amended after the loophole review. References like (P1) point to [LOOPHOLE_ANALYSIS.md](LOOPHOLE_ANALYSIS.md).
 
-**Goal:** 30-day live pilot with 2–3 Ugandan partner organizations, 500+ farmers onboarded, first EUDR-verified container GeoJSON pack delivered.
+## Phase 1 — Uganda Beachhead
+
+**Goal:** a 30-day build and field pilot with 3 Ugandan partner organizations, 500+ plots mapped with consent, and one evidence pack for a real segregated lot accepted by an EU buyer's test upload.
+
+**What changed from v1.0 (P1):**
+- Mapping starts in the field at the end of Week 1, not in Week 4.
+- Scope is tiered. P0 is protected. P1 ships only if P0 is in the field by day 18. P2 is after the pilot.
+- Week 4 is Christmas week, so it is stabilization, not first deployment. The pilot is measured on January 16, 2027.
 
 ### Team Role Alignment
 
 | Team Member | Role | Ownership |
 |-------------|------|-----------|
-| **JohnPaul** | Founder | Lead exporter, dry-mill, and cooperative union partnerships in Kampala, Central Region, and Mbale/Bugisu; oversee field onboarding and pilot feedback. |
-| **Noah** | Core-builder | Offline PWA & Field UX: Next.js App Router, Dexie.js offline queue, map polygon capture, `/intake`, `/planting`, `/market-board` views. |
-| **Eden Kiseka** | Core-builder | Backend, PostGIS & EUDR Engine: FastAPI, PostgreSQL/PostGIS schema, Shapely GeoJSON validation, deforestation risk checks, mass-balance lot lineage. |
-| **Saidi** | Core-builder | AI & Multilingual Comms Pipeline: Gemini 2.5 Flash/Pro vision & Luganda/Kiswahili prompts + Africa's Talking SMS/WhatsApp integration. |
+| **JohnPaul** | Founder | Partnerships, field onboarding, pilot feedback. Plus the non-code critical path below. |
+| **Noah** | Core-builder | Offline PWA & Field UX |
+| **Eden Kiseka** | Core-builder | Backend, PostGIS & EUDR engine |
+| **Saidi** | Core-builder | AI and messaging pipeline, template catalogue |
 
-### Week 1: Foundation
-- [ ] Core database schema (PostGIS) — organizations, farmers, farm_plots, users
-- [ ] FastAPI auth/OTP via Africa's Talking
-- [ ] Offline-first PWA shell (Next.js + Dexie.js)
-- [ ] Farmer registry & polygon mapper (`/farmers`)
+### Day 1 to 3: non-code critical path (JohnPaul)
 
-### Week 2: Intake & AI Grading
-- [ ] Intake logging (`/intake`) — coffee form, weights, moisture %
-- [ ] Gemini Vision sample defect grading — defect %, grade assignment
-- [ ] Africa's Talking instant multilingual SMS receipts (EN/LG/SW)
+These have lead times longer than the build. (T3, R1, P3)
 
-### Week 3: Lot Tracking, EUDR Export, Planting Hub, Market Bridge
-- [ ] Mass-balance lot builder (`/lots`) — collection batch → dry mill lot → export container
-- [ ] 1-click EUDR GeoJSON exporter — validated `.geojson` + chain-of-custody packs
-- [ ] Dedicated `/planting` AI Hub — Plant/Cherry Doctor, Harvest Readiness Estimator, Agronomy Copilot
-- [ ] Daily Price Board & "Sell Ready" pings (`/market-board`)
+- [ ] Submit SMS sender ID application through Africa's Talking (two to three weeks)
+- [ ] Start Personal Data Protection Office registration
+- [ ] Send consent wording and a data processing agreement to a Ugandan lawyer
+- [ ] Sign pilot agreement and data processing agreement with each partner
+- [ ] Hire native reviewers for Luganda and Lumasaba strings
+- [ ] Ask each partner for existing farmer lists (for CSV import) and for one EU buyer contact willing to test a pack
+- [ ] Open the data-exchange conversation with MAAIF
 
-### Week 4: Live Field Deployment
-- [ ] Deploy with 3 Ugandan pilot partners:
-  - 1 Kampala/Central Robusta exporter
-  - 1 Bugisu/Mbale Arabica cooperative union
-  - 1 dry mill
-- [ ] Onboard 500+ farmers with valid GPS/polygons
-- [ ] Log 150+ `/planting` AI diagnostic/advisory sessions
-- [ ] Generate first EUDR-compliant export container pack (19.2 MT)
+### Week 1 (Dec 1–7): Foundation and mapper — P0
+
+- [ ] Schema v2 migration: all tables, row-level security
+- [ ] FastAPI auth: OTP with rate limits, device session. Logged OTP until the sender ID is live.
+- [ ] PWA shell: Serwist, Dexie outbox, sync push and pull, PIN unlock, role navigation
+- [ ] `/farmers`: consent, farmer form, walk-the-boundary capture, point capture
+- [ ] Server geometry validation, overlap flag
+- [ ] **End of week: mapper on agents' phones at partner 1**
+
+### Week 2 (Dec 8–14): Intake and receipts — P0
+
+- [ ] `/intake`: form, weights, moisture, clerk grade, on-screen receipt code, offline
+- [ ] Receipt stream set on sync. SMS receipt templates in English and Luganda.
+- [ ] Deforestation risk screening on sync, review queue
+- [ ] AI defect scan after sync, stored as QA
+- [ ] CSV import of farmer lists
+- [ ] Org admin: users, centers, prices
+- [ ] **Mapping running at partners 1 and 2. Intake live at partner 1.**
+
+### Week 3 (Dec 15–21): Lots and evidence pack — P0, then P1
+
+- [ ] `/lots`: create lot, allocate receipts and parent lots, segregation guard, weight reconciliation
+- [ ] Evidence pack: GeoJSON, chain of custody, screening report, legality, manifest
+- [ ] Importer share link
+- [ ] `/dashboard`: mapping progress, lots by stream, review queue
+- [ ] **Day 18 gate.** If P0 is in the field: build P1 (Plant & Cherry Doctor, price board, centers, Sell Ready in the PWA). If not: P1 moves to January.
+- [ ] **All three partners live. First pack sent to an EU buyer for a test upload.**
+
+### Week 4 (Dec 22–28): Stabilize
+
+- [ ] No new features. Fix what the field reports.
+- [ ] Restore-from-backup test
+- [ ] Sync completion and receipt delivery measured
+- [ ] Pricing interview with each partner
+- [ ] Skeleton support rota over the holiday
+
+### Hypercare (Dec 29 – Jan 16)
+
+- [ ] Reach 500 mapped plots
+- [ ] Pilot review against the metrics below
+- [ ] Decide P1 and P2 order from field evidence
 
 ---
 
 ## Months 2–6 (Post-Pilot Scale)
 
-### Commercial Traction
-- [ ] Convert pilot partners to paid Growth subscriptions ($499/mo + $4/MT)
-- [ ] Onboard 15+ paying B2B organizations across Uganda
-- [ ] Trace ≥5,000 MT of coffee
-- [ ] Reach ≥$7,500 MRR
+### Commercial traction
+- [ ] Convert pilot partners to paid plans on seasonal billing (P4)
+- [ ] 15+ paying organizations in Uganda
+- [ ] ≥5,000 MT traced
+- [ ] ≥$7,500 subscription MRR, usage reported separately
 
-### Feature Expansion
-- [ ] Dry-mill hulling out-turn analytics
-- [ ] MTN MoMo / Airtel Money bulk disbursements
-- [ ] Optional Bluetooth moisture-meter / digital scale integrations
-- [ ] Expand to Kenya and Tanzania (Kiswahili already built in)
+### Feature expansion, in order
+- [ ] P1 items not shipped in the pilot
+- [ ] Harvest readiness estimator, agronomy copilot
+- [ ] WhatsApp and inbound SMS, once business verification and a shortcode are in place
+- [ ] Dry-mill out-turn analytics
+- [ ] Mobile money bulk disbursement
+- [ ] Bluetooth scale and moisture meter integrations
+- [ ] MAAIF registry data exchange
 
-### Farmer Impact
-- [ ] ≥40% of registered farmers receiving SMS receipts, checking daily prices, or using `/planting` AI Hub
-- [ ] Measurable reduction in dry-mill moisture/defect rejections across pilot lots
+### Farmer impact
+- [ ] ≥40% of registered farmers have received an SMS receipt
+- [ ] Measured change in moisture and defect rejections against each mill's baseline
 
 ---
 
-## Success Metrics (First 6 Months KPIs)
+## Success Metrics
 
-### Month 1 (Pilot Proof)
+### Pilot proof (measured January 16, 2027)
+
 | Metric | Target |
 |--------|--------|
 | Active Ugandan buying organizations | 3 |
-| Smallholder plots mapped with valid GPS/polygons | ≥500 |
-| Complete EUDR container GeoJSON packs | ≥1 |
-| Active `/planting` AI sessions | ≥150 |
+| Plots mapped with valid geometry and recorded consent | ≥500 |
+| Evidence pack for a real segregated lot, validated against the EU file description and loaded by one EU buyer in the acceptance environment | ≥1 |
+| Full 19.2 MT container pack | Stretch |
+| Planting hub sessions | ≥50 |
 
-### Operational Speed & Reliability
+### Operational speed and reliability
+
 | Metric | Target |
 |--------|--------|
-| Average offline intake logging time | <30 seconds |
-| Offline-to-cloud sync completion rate | ≥99% |
+| Median offline intake logging time | <30 seconds |
+| Offline records synced within 24 hours of regaining network | ≥99% |
+| Receipts lost | 0 |
+| SMS receipts delivered, of those with a phone number | ≥95% |
 
-### Months 2–6 (Commercial Traction)
+### Months 2–6
+
 | Metric | Target |
 |--------|--------|
-| Paying B2B organizations across Uganda | 15+ |
-| MT of coffee traced | ≥5,000 |
-| MRR | ≥$7,500 |
-| Farmers using SMS receipts / price board / AI Hub | ≥40% of registered |
+| Paying organizations | 15+ |
+| MT traced | ≥5,000 |
+| Subscription MRR | ≥$7,500 |
+| Farmers who have received an SMS receipt | ≥40% of registered |
 
 ---
 
@@ -91,15 +135,27 @@
 
 | Risk | Mitigation |
 |------|-----------|
-| **Zero connectivity in rural buying centers** | Full offline-first IndexedDB storage with conflict-free UUIDv7 IDs and automatic background sync when agents reach network coverage |
-| **Inaccurate farm polygons** | Enforce <10m GPS accuracy thresholds on-device; run automatic PostGIS geometry repair (`ST_MakeValid`) upon sync |
-| **Feature bloat across dual engines** | Keep `/planting` strictly focused on 3 high-impact AI workflows (Plant/Cherry Doctor, Harvest Readiness Estimator, Agronomy Copilot) sharing the same Gemini Vision pipeline as intake grading |
-| **Side-selling concerns from paying exporters** | Scope Market Directory to show official MAAIF indicative price bands and the farmer's linked cooperative/exporter collection centers — not unverified third-party brokers |
+| **No connectivity at buying centers** | Offline-first storage with client UUIDv7 IDs, idempotent sync, persistent-storage request, visible unsynced count |
+| **AI and SMS unavailable offline** (T1) | Clerk grade and on-screen receipt are the record. SMS and AI run on sync. |
+| **Inaccurate polygons** | Averaged GPS, accuracy stored, warn above 10 m, refuse above 20 m, server validation and overlap flag |
+| **Unmapped coffee in an EU lot** (C1) | Server-enforced segregation guard. Conventional is permanent. |
+| **Sender ID not approved in time** (T3) | Applied day 1. Logged OTP and admin-issued enrolment codes meanwhile. Provider interface allows a swap. |
+| **Scope overrun** (P1) | P0/P1/P2 tiers and a day 18 gate |
+| **Partner staff unavailable in peak season and over Christmas** | Mapping starts Week 1. Hypercare to January 16. |
+| **Receipts in the wrong language or with errors** (P3) | Template catalogue with native review flag. Unreviewed languages are not sent. |
+| **Wrong AI advice** (T8) | Advisory label, confidence threshold, approved-products list |
+| **Farmer data misuse or breach** (R1) | Consent records, row-level security, encryption of national ID, audit log, processing agreements |
+| **Side-selling concerns** (C5) | Farmers see only their own organizations' centers. Public board shows no organization names. |
+| **Model retirement** (T8) | Model IDs in configuration. Deprecation page checked before go-live. |
+| **National registry overlap** (P8) | MAAIF number stored, CSV import, positioned as the commercial layer |
 
-## Geographic Expansion (Post-Month 6)
+## Geographic Expansion
 
-| Phase | Region | Timeline | Focus |
-|-------|--------|----------|-------|
-| Phase 2 | East Africa | Months 4–9 | Kenya (wet factories), Rwanda (washing stations), Tanzania (AMCOS unions) |
-| Phase 3 | Pan-Africa | Months 10–18 | Ethiopia, Côte d'Ivoire, Ghana |
-| Phase 4 | Global | Months 18+ | Vietnam, Colombia, Honduras |
+Gated on metrics, not months. See [PRODUCT_PLAN.md](PRODUCT_PLAN.md#geographic-expansion-roadmap-p5).
+
+| Phase | Region | Gate |
+|-------|--------|------|
+| Phase 2 | Rwanda, Tanzania, then Kenya | 10 paying Ugandan organizations and one renewal |
+| Phase 3 | Ethiopia, Burundi, DRC | Two Phase 2 countries live |
+| Option | Cocoa in Côte d'Ivoire and Ghana | Separate decision |
+| Phase 4 | Vietnam, Colombia, Honduras | Phase 3 live |

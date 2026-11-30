@@ -1,0 +1,6 @@
+.venv/
+.storage/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
