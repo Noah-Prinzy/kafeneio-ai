@@ -1,0 +1,39 @@
+# Code owners. Mirrors the team split in docs/PROJECT_STRUCTURE.md ("Ownership").
+#
+# NOT ACTIVE YET. The rules below are commented out because they use placeholder
+# handles. To switch them on:
+#   1. Replace each placeholder with the person's real GitHub handle.
+#   2. Remove the leading "# " from the rule lines.
+# GitHub ignores a rule whose owner does not exist or cannot write to the repo,
+# and the last matching rule wins, so keep the specific paths below the general ones.
+#
+# Placeholders:
+#   NOAH_HANDLE      Noah      apps/web
+#   EDEN_HANDLE      Eden      geo, screening, lots, evidence packs, migrations
+#   SAIDI_HANDLE     Saidi     ai, sms, templates, data
+#   JOHNPAUL_HANDLE  JohnPaul  docs (plus one builder as second reviewer)
+
+# --- web ---------------------------------------------------------------------
+# /apps/web/                              NOAH_HANDLE
+
+# --- api: shared code, both API owners ---------------------------------------
+# /apps/api/                              EDEN_HANDLE SAIDI_HANDLE
+
+# --- api: Eden ---------------------------------------------------------------
+# /apps/api/app/services/geo.py           EDEN_HANDLE
+# /apps/api/app/services/screening.py     EDEN_HANDLE
+# /apps/api/app/services/lots.py          EDEN_HANDLE
+# /apps/api/app/services/eudr_pack.py     EDEN_HANDLE
+# /apps/api/migrations/                   EDEN_HANDLE
+
+# --- api: Saidi --------------------------------------------------------------
+# /apps/api/app/services/ai.py            SAIDI_HANDLE
+# /apps/api/app/services/sms.py           SAIDI_HANDLE
+# /apps/api/app/services/templates.py     SAIDI_HANDLE
+# /data/                                  SAIDI_HANDLE
+
+# --- docs --------------------------------------------------------------------
+# /docs/                                  JOHNPAUL_HANDLE
+
+# --- CI and ownership itself -------------------------------------------------
+# /.github/                               JOHNPAUL_HANDLE EDEN_HANDLE

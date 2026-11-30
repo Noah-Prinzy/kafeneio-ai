@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "notes": [
+    "SMS receipts and OTP messages are templates, never model output (P3).",
+    "A language is sent only when reviewed_by_native_speaker is true. Until then the English text is sent.",
+    "Placeholders in braces are filled by the server. Do not translate or rename them.",
+    "Coffee form and grade names are substituted from 'labels'. A language without labels uses the English ones."
+  ],
+  "templates": [
+    {
+      "key": "receipt",
+      "language": "en",
+      "body": "Kafeneio: {weight_kg} kg {coffee_form}, grade {grade}. UGX {amount_ugx}. Receipt {receipt_code}.",
+      "reviewed_by_native_speaker": true
+    },
+    {
+      "key": "receipt_no_amount",
+      "language": "en",
+      "body": "Kafeneio: {weight_kg} kg {coffee_form}, grade {grade}. Receipt {receipt_code}.",
+      "reviewed_by_native_speaker": true
+    },
+    {
+      "key": "otp",
+      "language": "en",
+      "body": "Kafeneio code: {code}. It expires in {minutes} minutes. Do not share it.",
+      "reviewed_by_native_speaker": true
+    },
+    {
+      "key": "receipt",
+      "language": "lg",
+      "body": "Kafeneio: {weight_kg} kg {coffee_form}, grade {grade}. UGX {amount_ugx}. Receipt {receipt_code}.",
+      "reviewed_by_native_speaker": false,
+      "note": "PLACEHOLDER: this is the English text. A native Luganda translator must supply the body and then set reviewed_by_native_speaker to true."
+    },
+    {
+      "key": "receipt_no_amount",
+      "language": "lg",
+      "body": "Kafeneio: {weight_kg} kg {coffee_form}, grade {grade}. Receipt {receipt_code}.",
+      "reviewed_by_native_speaker": false,
+      "note": "PLACEHOLDER: this is the English text. A native Luganda translator must supply the body and then set reviewed_by_native_speaker to true."
+    },
+    {
+      "key": "otp",
+      "language": "lg",
+      "body": "Kafeneio code: {code}. It expires in {minutes} minutes. Do not share it.",
+      "reviewed_by_native_speaker": false,
+      "note": "PLACEHOLDER: this is the English text. A native Luganda translator must supply the body and then set reviewed_by_native_speaker to true."
+    }
+  ],
+  "labels": {
+    "en": {
+      "red_cherry": "red cherry",
+      "kiboko": "kiboko",
+      "parchment": "parchment",
+      "green": "green coffee",
+      "premium": "Premium",
+      "faq": "FAQ",
+      "substandard": "Substandard",
+      "ungraded": "Ungraded"
+    }
+  }
+}

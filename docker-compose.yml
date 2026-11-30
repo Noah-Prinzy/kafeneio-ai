@@ -1,0 +1,73 @@
+# Local development: PostGIS + Redis + API. See docs/PROJECT_STRUCTURE.md.
+#
+#   docker compose up -d db redis     # database and cache only, API run from a venv
+#   docker compose up --build         # everything
+#
+# Passwords here are for local development only.
+#
+# Two database roles, on purpose:
+#   kafeneio_owner  owns the schema and runs migrations (it is the container's superuser)
+#   kafeneio_app    plain role the API connects as, so row-level security applies
+# kafeneio_app is created by apps/api/scripts/init-db.sql the first time the
+# volume is initialised. If you already have a volume, run that file by hand
+# or `docker compose down -v` first.
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: kafeneio_owner
+      POSTGRES_PASSWORD: dev_owner_password
+      POSTGRES_DB: kafeneio
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./apps/api/scripts/init-db.sql:/docker-entrypoint-initdb.d/20-kafeneio-app-role.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kafeneio_owner -d kafeneio"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://kafeneio_app:dev_app_password@db:5432/kafeneio
+      MIGRATION_DATABASE_URL: postgresql://kafeneio_owner:dev_owner_password@db:5432/kafeneio
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: ${JWT_SECRET:-dev-only-change-me-0123456789abcdef0123456789abcdef}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000}
+      SMS_PROVIDER: ${SMS_PROVIDER:-log}
+      SCREENING_PROVIDER: ${SCREENING_PROVIDER:-stub}
+    command: >
+      sh -c "alembic upgrade head &&
+             exec uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+    volumes:
+      - api_storage:/app/.storage
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  db_data:
+  api_storage:
